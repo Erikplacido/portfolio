@@ -1,2 +1,5 @@
 .vercel
 .env*
+# áudio de referência baixado: fica só na máquina; a trilha do jogo é a única versionada
+*.mp3
+!dist/audio/*.mp3

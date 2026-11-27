@@ -23,8 +23,15 @@
   </nav>
   <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Buscar na XETDEX" autocomplete="off"></label>
   <div class="top-actions">
-    <span class="points" title="Pontos de canal: +100 por XETMON filmado">◆ <b>0</b></span>
+    <span class="points" title="Pontos de canal: +100 por XETMON filmado, com bônus por foco perfeito e por sequência">◆ <b>0</b></span>
     <button id="sound" class="btn ghost" aria-pressed="false"><i>🔇</i> <span>Som</span></button>
+    <button id="mixBtn" class="btn ghost" popovertarget="mixer" aria-label="Volume da música e dos efeitos" title="Volume"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M3.25 1.5v13M8 1.5v13M12.75 1.5v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".55"/><rect x="1" y="8.5" width="4.5" height="3" rx="1.2"/><rect x="5.75" y="3.5" width="4.5" height="3" rx="1.2"/><rect x="10.5" y="10" width="4.5" height="3" rx="1.2"/></svg></button>
+    <div id="mixer" class="mixer" popover>
+      <b>Volume</b>
+      <label><span>🎵 Música</span><input id="volMusic" type="range" min="0" max="100" step="5"><output id="volMusicOut"></output></label>
+      <label><span>💥 Efeitos</span><input id="volSfx" type="range" min="0" max="100" step="5"><output id="volSfxOut"></output></label>
+      <small>Efeitos inclui a voz do XetBot. Salvo neste navegador.</small>
+    </div>
     <button id="edit" class="btn primary">✎ Editar XET</button>
   </div>
 </header>
@@ -47,6 +54,7 @@
           <span class="ov-pill"><i class="eye"></i><b id="viewers">1.204</b></span>
           <span class="ov-pill mono" id="uptime">00:00:00</span>
           <span class="ov-pill place">📍 <b id="streamPlace">AV. PAULISTA</b></span>
+          <span class="ov-pill streak" id="streakPill" hidden title="Capturas seguidas sem deixar ninguém fugir">🔥 <b id="streakN">x2</b> SEQUÊNCIA</span>
         </div>
         <div id="districtSign" class="district-sign" aria-live="polite"></div>
         <div class="mini-wrap"><canvas id="minimap" width="128" height="88" aria-hidden="true"></canvas><span>SP • XET GPS</span></div>
@@ -58,7 +66,7 @@
 
         <div id="alert" class="alert" hidden role="status">
           <div class="alert-cid"></div>
-          <div class="alert-body"><span class="alert-emoji"></span><div class="alert-name"></div><p>entrou na <b>XETDEX</b>! <span>+100 ◆</span></p></div>
+          <div class="alert-body"><span class="alert-emoji"></span><div class="alert-name"></div><p>entrou na <b>XETDEX</b>! <span id="alertPts">+100 ◆</span></p></div>
         </div>
 
         <div id="battle" class="battle" hidden>
@@ -68,10 +76,11 @@
           <div class="b-foe"><div class="b-plat"></div><div id="bEmoji" class="b-emoji"></div><div id="bCam" class="b-cam" hidden></div></div>
           <div class="b-me"><div class="b-plat"></div><div id="bCid" class="b-cid"></div></div>
           <div class="b-me-card"><b>CID CIDOSO</b><span>Nv. 99 · action cam</span><div class="bat">BATERIA <i></i></div></div>
+          <div id="bStamp" class="b-stamp" hidden aria-live="polite"></div>
           <div id="viewfinder" class="viewfinder" hidden>
             <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
             <span class="vf-rec">● REC</span><span class="vf-time" id="vfTime">00:00:00</span><span class="vf-iso">4K · 60FPS · ISO 800</span>
-            <div class="focus"><span>FOCO</span><div class="focus-bar"><i id="focusZone" class="zone"></i><i id="focusNeedle" class="needle"></i></div><button id="shootBtn" class="btn primary">◉ GRAVAR</button></div>
+            <div class="focus"><span>FOCO</span><div class="focus-bar" id="focusBar"><i id="focusZone" class="zone"></i><i id="focusPerfect" class="perfect"></i><i id="focusNeedle" class="needle"></i></div><button id="shootBtn" class="btn primary">◉ GRAVAR</button></div>
           </div>
           </div>
           <div class="b-bottom">
@@ -164,8 +173,8 @@
   <ul class="howto">
     <li><kbd>WASD</kbd> ou setas para andar pela cidade. Segure <kbd>Shift</kbd> para correr. No celular, use o direcional e os botões A/B.</li>
     <li>Os XETMON (nomes do chat) estão espalhados por SP. Chegue perto, fique de frente e aperte <kbd>E</kbd> (ou A) para abrir a gravação.</li>
-    <li>Na gravação: <b>FILMAR</b> abre o foco — aperte de novo quando a agulha estiver na faixa roxa. <b>ZOAR</b> aumenta a faixa, <b>SALVE</b> deixa a agulha mais lenta, <b>VAZAR</b> foge.</li>
-    <li>Grama alta no Ibirapuera esconde XETMON selvagem. Aperte <kbd>E</kbd> de frente pra monumentos e placas para ler curiosidades.</li>
+    <li>Na gravação: <b>FILMAR</b> abre o foco: aperte de novo quando a agulha estiver na faixa roxa. Acertar o miolo branco é <b>PERFEITO</b> (+50 ◆). <b>ZOAR</b> aumenta a faixa, <b>SALVE</b> deixa a agulha mais lenta, <b>VAZAR</b> foge.</li>
+    <li>Filmar vários seguidos sem deixar ninguém fugir monta uma <b>SEQUÊNCIA</b> 🔥 com bônus de pontos. Grama alta no Ibirapuera esconde XETMON selvagem. Aperte <kbd>E</kbd> de frente pra monumentos e placas para ler curiosidades.</li>
     <li>No chat: <b>!onde</b> rastreia o XETMON mais perto, <b>!vapo</b> faz o chat gritar VAPO, <b>!xetdex</b> mostra o placar. Clicar numa região também rastreia.</li>
   </ul>
   <button id="replayTutorial" class="btn primary wide" type="button">▶ Refazer o tutorial</button>

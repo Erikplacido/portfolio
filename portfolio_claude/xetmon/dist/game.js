@@ -714,6 +714,48 @@ const birds = [];
 [[5, 20], [8, 22], [3, 22], [20, 6], [23, 7], [25, 6], [22, 16], [26, 18], [10, 21], [72, 4], [88, 6], [90, 7], [95, 28], [100, 28], [50, 54], [62, 56]].forEach(([x, y]) => birds.push({ kind: 'pombo', hx: x * T + 6, hy: y * T + 10, x: x * T + 6, y: y * T + 10, fly: 0, vx: 0, vy: 0, t: Math.random() * 9 }));
 [[53, 21], [56, 23], [54, 24], [92, 62], [99, 67], [105, 60], [64, 72]].forEach(([x, y]) => birds.push({ kind: 'pato', hx: x * T, hy: y * T, x: x * T, y: y * T, t: Math.random() * 9 }));
 
+// ---------------------------------------------------------------- partículas, textos de pontos, tremida e vibração
+// Tudo em coordenadas do mundo (1 px = 1 pixel da arte). Com movimento reduzido não há partículas nem tremida,
+// e os textos de pontos aparecem parados.
+const parts = [], floats = [];
+let shakeT = 0, shakeAmp = 0;
+function burst(x, y, n, o = {}) {
+  if (reduced) return;
+  for (let k = 0; k < n; k++) {
+    const a = o.angle != null ? o.angle + (Math.random() - .5) * (o.spread ?? 1.2) : Math.random() * Math.PI * 2, s = (o.speed ?? 30) * (.5 + Math.random() * .7);
+    parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - (o.lift ?? 0), g: o.gravity ?? 0, drag: o.drag ?? 3, life: 0, max: (o.life ?? .5) * (.7 + Math.random() * .6),
+      size: o.size ?? 2, color: Array.isArray(o.color) ? pick(o.color) : o.color || '#fff', top: !!o.top });
+  }
+  if (parts.length > 400) parts.splice(0, parts.length - 400);
+}
+function floatText(x, y, text, color = '#ffd84d', big = false) { floats.push({ x, y, text, color, big, life: 0, max: big ? 1.7 : 1.2 }); }
+function shake(amp, dur) { if (reduced) return; shakeAmp = Math.max(shakeAmp, amp); shakeT = Math.max(shakeT, dur); }
+const vibrate = p => { try { navigator.vibrate && navigator.vibrate(p); } catch {} };
+function updateFx(dt) {
+  for (let i = parts.length - 1; i >= 0; i--) {
+    const p = parts[i]; if ((p.life += dt) >= p.max) { parts.splice(i, 1); continue; }
+    const k = Math.exp(-p.drag * dt); p.vx *= k; p.vy = p.vy * k + p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+  }
+  for (let i = floats.length - 1; i >= 0; i--) if ((floats[i].life += dt) >= floats[i].max) floats.splice(i, 1);
+  if (shakeT > 0 && (shakeT -= dt) <= 0) shakeAmp = 0;
+}
+function drawParts(top) {
+  for (const p of parts) { if (p.top !== top) continue; ctx.globalAlpha = Math.min(1, (1 - p.life / p.max) * 1.6); ctx.fillStyle = p.color; ctx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size); }
+  ctx.globalAlpha = 1;
+}
+const easeBack = t => { t = Math.min(1, t) - 1; return 1 + 2.7 * t * t * t + 1.7 * t * t; };
+function drawFloats(cx, cy) {
+  ctx.textAlign = 'center'; ctx.lineJoin = 'round';
+  for (const f of floats) {
+    const k = f.life / f.max, rise = reduced ? 0 : (1 - (1 - k) ** 3) * (f.big ? 16 : 12), pop = reduced ? 1 : easeBack(f.life / .22);
+    ctx.globalAlpha = k > .72 ? (1 - k) / .28 : 1;
+    ctx.save(); ctx.translate((f.x - cx) * SC, (f.y - cy - rise) * SC); ctx.scale(pop, pop);
+    ctx.font = `${f.big ? 30 : 22}px Bangers, Inter, sans-serif`; ctx.lineWidth = 6; ctx.strokeStyle = '#0e0e10';
+    ctx.strokeText(f.text, 0, 0); ctx.fillStyle = f.color; ctx.fillText(f.text, 0, 0); ctx.restore();
+  }
+  ctx.globalAlpha = 1; ctx.lineJoin = 'miter';
+}
+
 // ---------------------------------------------------------------- canvas
 const canvas = $('#game'), ctx = canvas.getContext('2d'), mm = $('#minimap'), mctx = mm.getContext('2d');
 mm.width = MW * 2; mm.height = MH * 2;
@@ -737,17 +779,24 @@ function walkable(x, y, who) {
 }
 
 let lastDistrict = '';
-function stepDone() {
-  if (!modes.start) { tut.steps++; if (keys.has('shift') || keys.has('b')) tut.runSteps++; }
+function stepDone(moved) {
+  const grass = tiles[ix(player.tx, player.ty)] === TG, running = keys.has('shift') || keys.has('b');
+  if (!modes.start) { tut.steps++; if (running) tut.runSteps++; }
+  if (moved) {
+    sfx('step', grass ? 'grass' : '');
+    if (grass) burst(player.x + 8, player.y + 12, 4, { color: ['#5fc069', '#2c7a3a', '#8fd66f'], speed: 22, lift: 26, gravity: 110, drag: 2, life: .55 });
+    else if (running) burst(player.x + 8 - player.fx * 5, player.y + 14 - player.fy * 3, 3, { color: ['#f2ecdacc', '#d8cfb6aa'], speed: 12, lift: 8, life: .42, angle: Math.atan2(-player.fy, -player.fx), spread: 2.2 });
+  }
   const d = districtAt(player.tx, player.ty);
   if (d !== lastDistrict) { lastDistrict = d; showDistrict(DIST[d].name); }
-  if (tiles[ix(player.tx, player.ty)] === TG && Math.random() < .13) {
+  if (grass && moved && Math.random() < .13) {
     const pool = liveNPCs(); if (pool.length) { sfx('alert'); startBattle(pick(pool), true); }
   }
 }
 
+let lastSpot = -9;
 function update(dt) {
-  time += dt;
+  time += dt; updateFx(dt);
   // trânsito sempre anda
   for (const v of vehicles) {
     const [a, b] = vehicleTiles(v), front = v.lane.dir > 0 ? b + 1 : a - 1;
@@ -783,7 +832,7 @@ function update(dt) {
     const spd = (keys.has('shift') || keys.has('b')) ? 8.5 : 5.2;
     player.prog += dt * spd; player.step += dt * spd;
     if (player.prog >= 1) {
-      player.tx += player.fx; player.ty += player.fy; player.moving = false; player.prog = 0; refreshNpcGrid(); stepDone();
+      player.tx += player.fx; player.ty += player.fy; player.moving = false; player.prog = 0; refreshNpcGrid(); stepDone(true);
     }
   }
   if (!player.moving && want && !busy()) {
@@ -806,9 +855,11 @@ function update(dt) {
     const dist = Math.abs(n.tx - player.tx) + Math.abs(n.ty - player.ty);
     n.taunting = dist <= 7;
     if (n.bubble && (n.bubble.t -= dt) <= 0) n.bubble = null;
+    if (n.alertT > 0) n.alertT -= dt;
     if (n.state === 'idle' && dist <= 5) {
-      n.state = 'flee'; n.stamina = Math.max(2, 9 - n.chases * 2) + Math.floor(Math.random() * 3); n.chases++;
-      if (!n.seen && time > 2) { n.seen = true; sfx('spot'); if (Math.random() < .35) chatSay(n.name, n.taunt.length > 3 ? `CID ${n.taunt.replace('!', '')} KKKKKK` : 'KKKKKKKKKKK', colorOf(n.name)); }
+      n.state = 'flee'; n.stamina = Math.max(2, 9 - n.chases * 2) + Math.floor(Math.random() * 3); n.chases++; n.alertT = .8;
+      if (time - lastSpot > 1.2) { lastSpot = time; sfx('spot'); }
+      if (!n.seen && time > 2) { n.seen = true; if (Math.random() < .35) chatSay(n.name, n.taunt.length > 3 ? `CID ${n.taunt.replace('!', '')} KKKKKK` : 'KKKKKKKKKKK', colorOf(n.name)); }
     }
     if (n.moving) {
       n.prog += dt * (n.state === 'flee' ? 4.2 : 2.6);
@@ -853,10 +904,20 @@ function adjacentNPC() {
   return null;
 }
 
+// Câmera com leve atraso e espiada pra frente quando o Cid anda; com movimento reduzido ela gruda no Cid.
+const look = { x: 0, y: 0 }; let camReady = false;
+function updateCamera(dt) {
+  const viewW = VW * T, viewH = VH * T, mv = player.moving && !reduced;
+  const kl = 1 - Math.exp(-dt * 2.5); look.x += ((mv ? player.fx * 14 : 0) - look.x) * kl; look.y += ((mv ? player.fy * 9 : 0) - look.y) * kl;
+  const tx = clamp(player.x + 8 + look.x - viewW / 2, 0, MW * T - viewW), ty = clamp(player.y + 4 + look.y - viewH / 2, 0, MH * T - viewH);
+  if (!camReady || reduced) { cam.x = tx; cam.y = ty; camReady = true; return; }
+  const k = 1 - Math.exp(-dt * 9); cam.x += (tx - cam.x) * k; cam.y += (ty - cam.y) * k;
+  cam.x = clamp(cam.x, 0, MW * T - viewW); cam.y = clamp(cam.y, 0, MH * T - viewH);
+}
 function draw() {
   const viewW = VW * T, viewH = VH * T;
-  cam.x = clamp(player.x + 8 - viewW / 2, 0, MW * T - viewW); cam.y = clamp(player.y + 4 - viewH / 2, 0, MH * T - viewH);
-  const cx = Math.round(cam.x * SC) / SC, cy = Math.round(cam.y * SC) / SC;
+  const sh = shakeT > 0 ? shakeAmp * Math.min(1, shakeT * 6) : 0;
+  const cx = Math.round((cam.x + (Math.random() - .5) * 2 * sh) * SC) / SC, cy = Math.round((cam.y + (Math.random() - .5) * 2 * sh) * SC) / SC;
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingEnabled = false;
   ctx.drawImage(bg, cx, cy, viewW, viewH, 0, 0, canvas.width, canvas.height);
   ctx.setTransform(SC, 0, 0, SC, -cx * SC, -cy * SC);
@@ -876,8 +937,10 @@ function draw() {
   for (const c of cats) ents.push({ y: c.y - 6, f: () => drawCat(c) });
   for (const v of vehicles) ents.push({ y: v.lane.row * T - 2, f: () => drawVehicle(v) });
   ents.sort((a, b) => a.y - b.y).forEach(e => e.f());
+  drawParts(false);
   ctx.drawImage(fg, 0, 0);
   for (const b of birds) if (b.kind === 'pombo' && b.fly) drawBird(b);
+  drawParts(true);
 
   // luz de fim de tarde roxa, igual ao banner da live
   ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -894,6 +957,7 @@ function draw() {
     const showName = dist <= 4.5;
     if (showName) nameplate(n.name, sx, sy, colorOf(n.name), n === facedNPC());
     else if (!n.taunting) bubbleDots(sx, sy + 8, CATS[n.cat].color);
+    if (n.alertT > 0) { exclaim(sx, showName ? sy - 16 : sy + 10, .8 - n.alertT); continue; }
     if (n.taunting) { const txt = n.bubble ? n.bubble.text : n.taunt; speech(sx, showName ? sy - 16 : sy + 10, txt, txt.length > 3); continue; }
     if (n.bubble) { ctx.font = '900 20px Inter, sans-serif'; ctx.fillStyle = '#fff'; ctx.strokeStyle = '#0e0e10'; ctx.lineWidth = 5; const by = sy - 24 - (reduced ? 0 : Math.abs(Math.sin(time * 9)) * 6); ctx.textAlign = 'center'; ctx.strokeText(n.bubble.text, sx, by); ctx.fillText(n.bubble.text, sx, by); }
   }
@@ -905,8 +969,17 @@ function draw() {
     ctx.fillStyle = '#9147ff'; roundRect(sx - w / 2, sy - 13, w, 26, 6); ctx.fill(); ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText(label, sx, sy + 1);
   }
   drawTargetArrow(cx, cy);
+  drawFloats(cx, cy);
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
   drawMinimap();
+}
+// "!" de RPG quando o XETMON percebe o Cid
+function exclaim(x, y, t) {
+  const s = reduced ? 1 : easeBack(t / .25);
+  ctx.save(); ctx.translate(x, y - 14); ctx.scale(s, s);
+  ctx.fillStyle = '#fff'; ctx.strokeStyle = '#0e0e10'; ctx.lineWidth = 3; roundRect(-15, -17, 30, 34, 9); ctx.fill(); ctx.stroke();
+  ctx.font = '30px Bangers, Inter, sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#e33b3b'; ctx.fillText('!', 0, 2);
+  ctx.restore();
 }
 function roundRect(x, y, w, h, rr) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, rr) : ctx.rect(x, y, w, h); }
 function speech(x, y, text, word) {
@@ -1044,9 +1117,9 @@ function interact() {
 }
 
 let alertBusy = Promise.resolve();
-function streamAlert(name) {
+function streamAlert(name, pts = 100) {
   alertBusy = alertBusy.then(() => new Promise(res => {
-    const el = $('#alert'), [font, scale] = fontOf(name);
+    const el = $('#alert'), [font, scale] = fontOf(name); $('#alertPts').textContent = `+${pts} ◆`;
     el.querySelector('.alert-cid').innerHTML = CID_IMG;
     const nm = el.querySelector('.alert-name'); nm.textContent = name; nm.style.fontFamily = `'${font}', 'Inter', sans-serif`; nm.style.fontSize = `${clamp(42 * scale * (14 / Math.max(14, name.length)), 18, 46)}px`; nm.style.color = CATS[catOf(name)].color;
     el.querySelector('.alert-emoji').textContent = emojiOf(name);
@@ -1058,21 +1131,34 @@ function streamAlert(name) {
 // ---------------------------------------------------------------- batalha / gravação do XET
 const ROASTS = [n => `"${n}"... tua mãe sabe desse nick?`, n => `Esse nick tem CPF, ${n}?`, n => `${n}, quem te deu esse nome merece cadeia.`, n => `Olha o ${n} todo arrumadinho pra live, que fofo.`, n => `${n}? Vou ler devagar pra moderação não me banir.`, n => `${n} digitou isso de olho fechado, certeza.`, n => `Cadê o print? ${n} entrou pra história do XET.`];
 const BATTLE = { npc: null, wild: false, zone: .22, speed: 1.1, misses: 0, zoars: 0, salves: 0, phase: 'menu', needle: 0, raf: 0, menuIndex: 0 };
+const PERFECT = .3; // fração central da faixa que conta como foco perfeito
+let streak = 0;
+function setStreak(v) {
+  streak = v; const pill = $('#streakPill'); pill.hidden = streak < 2; $('#streakN').textContent = 'x' + streak;
+  if (streak >= 2) { pill.classList.remove('pop'); void pill.offsetWidth; pill.classList.add('pop'); }
+}
 function startBattle(n, wild, caughtUp) {
+  if (modes.battle) return;
   if (n.moving) { n.moving = false; n.prog = 0; n.x = n.tx * T; n.y = n.ty * T; }
-  n.state = 'tired'; n.restT = 2.5; refreshNpcGrid();
-  modes.battle = true; keys.clear(); Object.assign(BATTLE, { npc: n, wild, zone: .2 + (n.name.length < 12 ? .05 : 0), speed: 1 + Math.min(n.name.length, 30) / 40, misses: 0, zoars: 0, salves: 0, phase: 'intro', menuIndex: 0 });
+  n.state = 'tired'; n.restT = 2.5; n.alertT = 0; refreshNpcGrid();
+  modes.battle = true; keys.clear(); Object.assign(BATTLE, { npc: n, wild, zone: .2 + (n.name.length < 12 ? .05 : 0), speed: 1 + Math.min(n.name.length, 30) / 40, misses: 0, zoars: 0, salves: 0, perfect: false, phase: 'intro', menuIndex: 0 });
+  music.mode = 'battle'; sfx('encounter'); vibrate(25);
+  // pisca-pisca de encontro de RPG antes da gravação abrir
+  const vp = $('.viewport'), delay = reduced ? 0 : 430;
+  if (delay) { vp.classList.remove('encounter'); void vp.offsetWidth; vp.classList.add('encounter'); setTimeout(() => vp.classList.remove('encounter'), 520); }
+  setTimeout(() => openBattle(n, wild, caughtUp), delay);
+}
+function openBattle(n, wild, caughtUp) {
   const [font, scale] = fontOf(n.name), cat = CATS[n.cat], el = $('#battle');
   el.style.setProperty('--cat', cat.color);
   $('#bName').textContent = n.name; $('#bName').style.fontFamily = `'${font}', 'Inter', sans-serif`; $('#bName').style.fontSize = `${clamp(30 * scale * (16 / Math.max(16, n.name.length)) * (innerWidth < 700 ? .6 : 1), 11, 34)}px`;
   $('#bCat').textContent = cat.label; $('#bNo').textContent = '#' + pad3(state.names.indexOf(n.name) + 1);
   $('#bEmoji').textContent = emojiOf(n.name); $('#bCid').innerHTML = CID_IMG;
   $('#bDist').textContent = DIST[n.district].name;
-  $('#focusZone').style.width = BATTLE.zone * 100 + '%';
+  setZone();
   el.className = 'battle'; el.hidden = false; void el.offsetWidth; el.classList.add('enter');
-  $('#viewfinder').hidden = true; $('#bCam').hidden = true; $('#bEmoji').className = 'b-emoji';
+  $('#viewfinder').hidden = true; $('#bCam').hidden = true; $('#bEmoji').className = 'b-emoji'; $('#bStamp').hidden = true;
   setMenu(false);
-  music.mode = 'battle'; sfx('encounter');
   btext(wild ? `Um XETMON selvagem pulou da grama! É o ${n.name}!` : caughtUp ? `Alcançou! ${n.name} tá sem fôlego de tanto correr!` : `${n.name} quer aparecer na live!`, () => { BATTLE.phase = 'menu'; btext(`O que o Cid vai fazer?`); setMenu(true); });
   chatSay(n.name, pick(['APARECI NA LIVE MÃE', 'oi cid 👋👋', 'não me filma não pfv', 'É AGORA', 'tô de pijama cid', 'VAPO VAPO VAPO']), colorOf(n.name));
 }
@@ -1082,29 +1168,39 @@ function btext(t, done) {
   if (reduced) { el.textContent = t; if (done) setTimeout(done, 700); return; }
   let i = 0; btTimer = setInterval(() => { el.textContent = t.slice(0, ++i); if (i >= t.length) { clearInterval(btTimer); if (done) setTimeout(done, 650); } }, 16);
 }
+function setZone() { $('#focusZone').style.width = BATTLE.zone * 100 + '%'; $('#focusPerfect').style.width = BATTLE.zone * PERFECT * 100 + '%'; }
+// carimbo grande no meio da cena: PERFEITO!, QUASE!, DESFOCOU!
+let stampTimer;
+function stamp(text, kind) {
+  const el = $('#bStamp'); el.textContent = text; el.className = 'b-stamp ' + kind; el.hidden = false;
+  clearTimeout(stampTimer); stampTimer = setTimeout(() => el.hidden = true, 1000);
+}
 function setMenu(on) { $$('#bMenu button').forEach((b, i) => { b.disabled = !on; b.classList.toggle('sel', on && i === BATTLE.menuIndex); }); $('#bMenu').classList.toggle('off', !on); }
 function battleAct(act) {
   if (BATTLE.phase !== 'menu') return;
   const n = BATTLE.npc; setMenu(false);
-  if (act === 'film') { BATTLE.phase = 'aim'; $('#viewfinder').hidden = false; BATTLE.needle = 0; btext('Segura a câmera... aperte E / ESPAÇO / toque na tela quando o foco estiver na faixa roxa!'); BATTLE.t0 = performance.now(); aimLoop(); sfx('beep'); }
+  if (act === 'film') { BATTLE.phase = 'aim'; $('#viewfinder').hidden = false; BATTLE.needle = 0; btext('Segura a câmera... aperte E / ESPAÇO / toque na tela quando o foco estiver na faixa roxa! No miolo branco é PERFEITO.'); BATTLE.t0 = performance.now(); aimLoop(); sfx('beep'); muffle(true); }
   else if (act === 'zoar') {
     if (BATTLE.zoars >= 2) { btext(`${n.name} já tá imune a zoeira.`, back); return; }
-    BATTLE.zoars++; BATTLE.zone = Math.min(.42, BATTLE.zone + .08); $('#focusZone').style.width = BATTLE.zone * 100 + '%';
+    BATTLE.zoars++; BATTLE.zone = Math.min(.42, BATTLE.zone + .08); setZone();
     btext(`Cid: ${pick(ROASTS)(n.name)} ${n.name} ficou sem reação! (foco mais fácil)`, back); sfx('laugh');
     chatSay(pick(state.names), pick(['KKKKKKKKKKK', 'MORREU', 'cid sem filtro 💀', 'chama o RH', 'PALHAÇADA KKKK']), null);
   } else if (act === 'salve') {
     if (BATTLE.salves >= 2) { btext(`${n.name} já recebeu salve demais. Vai ficar metido.`, back); return; }
     BATTLE.salves++; BATTLE.speed *= .75; btext(`Cid: "Salve, ${n.name}! Tamo junto!" ${n.name} ficou paradinho de emoção. (agulha mais lenta)`, back); sfx('beep');
     chatSay(n.name, pick(['AAAAA ELE ME DEU SALVE', 'mãe olha eu no cid', 'chorei', 'te amo cid ❤️']), colorOf(n.name));
-  } else if (act === 'run') { btext('Cid vazou da resenha. Fica pra próxima!', () => endBattle()); sfx('run'); }
+  } else if (act === 'run') { btext(streak >= 2 ? `Cid vazou da resenha. A sequência x${streak} acabou!` : 'Cid vazou da resenha. Fica pra próxima!', () => endBattle()); sfx('run'); setStreak(0); }
 }
 const back = () => { BATTLE.phase = 'menu'; btext('E agora, Cidoso?'); setMenu(true); };
 function aimLoop() {
   cancelAnimationFrame(BATTLE.raf);
+  const bar = $('#focusBar'); let inside = false;
   const tick = now => {
     if (BATTLE.phase !== 'aim') return;
     BATTLE.needle = (Math.sin((now - BATTLE.t0) / 1000 * BATTLE.speed * 2.4 - Math.PI / 2) + 1) / 2;
     $('#focusNeedle').style.left = BATTLE.needle * 100 + '%';
+    const nowIn = Math.abs(BATTLE.needle - .5) <= BATTLE.zone / 2;
+    if (nowIn !== inside) { inside = nowIn; bar.classList.toggle('in', inside); if (inside) sfx('zone'); }
     $('#vfTime').textContent = '00:' + String(Math.floor((now - BATTLE.t0) / 1000)).padStart(2, '0') + ':' + String(Math.floor((now - BATTLE.t0) / 16.6) % 60).padStart(2, '0');
     $('#bEmoji').style.filter = `blur(${Math.abs(BATTLE.needle - .5) * 10}px)`;
     BATTLE.raf = requestAnimationFrame(tick);
@@ -1113,16 +1209,23 @@ function aimLoop() {
 }
 function shoot() {
   if (BATTLE.phase !== 'aim') return;
-  BATTLE.phase = 'shot'; cancelAnimationFrame(BATTLE.raf);
-  const half = BATTLE.zone / 2, hit = Math.abs(BATTLE.needle - .5) <= half;
+  BATTLE.phase = 'shot'; cancelAnimationFrame(BATTLE.raf); $('#focusBar').classList.remove('in'); muffle(false);
+  const off = Math.abs(BATTLE.needle - .5), half = BATTLE.zone / 2, hit = off <= half;
+  BATTLE.perfect = off <= half * PERFECT;
   $('#bEmoji').style.filter = hit ? 'none' : 'blur(4px)'; sfx('shutter');
-  if (hit) return captureSequence();
-  BATTLE.misses++;
+  if (hit) {
+    if (BATTLE.perfect) { stamp('PERFEITO!', 'perfect'); setTimeout(() => sfx('perfect'), 60); vibrate([15, 30, 15]); }
+    return captureSequence();
+  }
+  BATTLE.misses++; vibrate(60);
+  stamp(off <= half * 1.5 ? 'QUASE!' : 'DESFOCOU!', 'miss'); setTimeout(() => sfx('miss'), 80);
+  const sc = $('.b-scene'); sc.classList.remove('shake'); void sc.offsetWidth; sc.classList.add('shake');
   const flee = Math.random() < .12 + BATTLE.misses * .12;
   setTimeout(() => {
     $('#viewfinder').hidden = true;
     if (flee) {
-      $('#bEmoji').classList.add('flee'); sfx('run');
+      $('#bEmoji').classList.add('flee'); sfx('run'); const lost = streak; setStreak(0);
+      if (lost >= 2) setTimeout(() => chatSay('XetBot', `Sequência x${lost} perdida. Bora de novo!`, '#9147ff', ['bot']), 600);
       btext(`Desfocou! ${BATTLE.npc.name} ${pick(['foi pro banheiro', 'saiu pra comprar pão', 'mudou de canal', 'deu alt+f4'])} e sumiu no meio do XET!`, () => endBattle());
       chatSay(pick(state.names), pick(['FUGIUUUU', 'cid cego kkkkk', 'filma direito cid 😭', 'F no chat']), null);
     } else { btext(`Desfocou! ${BATTLE.npc.name} ficou todo embaçado. Tenta de novo!`, back); }
@@ -1138,14 +1241,24 @@ function captureSequence() {
   const wobbles = reduced ? 0 : 3;
   for (let k = 0; k < wobbles; k++) setTimeout(() => { $('#bCam').className = 'b-cam wobble'; void $('#bCam').offsetWidth; $('#bCam').className = 'b-cam wobble w' + (k % 2); sfx('tick'); }, 1300 + k * 650);
   setTimeout(() => {
-    $('#bCam').className = 'b-cam done'; sfx('caught');
-    tut.captured = true; state.caught = [...new Set([...state.caught, n.name])]; state.log[n.name] = { t: Date.now(), where: n.district }; state.points += 100; persist();
+    $('#bCam').className = 'b-cam done'; sfx('caught'); vibrate([30, 40, 70]);
+    setStreak(streak + 1);
+    const bonusP = BATTLE.perfect ? 50 : 0, bonusS = 25 * Math.min(streak - 1, 4), pts = 100 + bonusP + bonusS;
+    const extra = [bonusP && 'foco perfeito +50', bonusS && `sequência x${streak} +${bonusS}`].filter(Boolean).join(', ');
+    tut.captured = true; state.caught = [...new Set([...state.caught, n.name])]; state.log[n.name] = { t: Date.now(), where: n.district }; state.points += pts; persist();
     refreshNpcGrid(); if (target === n) target = null; updateAll();
-    btext(`GRAVADO! ${n.name} entrou na XETDEX! +100 ◆`, () => setTimeout(() => { endBattle(); streamAlert(n.name); flood(n.name); speak(`${n.name.replace(/_/g, ' ')} entrou na xetdex`); }, 500));
+    btext(`GRAVADO! ${n.name} entrou na XETDEX! +${pts} ◆${extra ? ` (${extra})` : ''}`, () => setTimeout(() => { endBattle(); celebrate(n, pts); streamAlert(n.name, pts); flood(n.name); speak(`${n.name.replace(/_/g, ' ')} entrou na xetdex`); }, 500));
   }, 1300 + wobbles * 650 + 200);
 }
+// festa no mapa, no lugar onde o XETMON foi filmado
+function celebrate(n, pts) {
+  const x = n.x + 8, y = n.y + 2;
+  burst(x, y, 30, { color: ['#ffd84d', '#ff6fa8', '#bf94ff', '#4cc3ff', '#3ee08f', '#fff'], speed: 75, lift: 45, gravity: 130, drag: 1.6, life: 1.2, top: true });
+  floatText(x, y - 8, `+${pts} ◆`, '#ffd84d', true); shake(1.5, .25);
+  if (streak >= 2) setTimeout(() => { floatText(x, y - 30, `SEQUÊNCIA x${streak}!`, '#ff6fa8'); sfx('combo', streak); }, 380);
+}
 function endBattle() {
-  cancelAnimationFrame(BATTLE.raf); clearInterval(btTimer);
+  cancelAnimationFrame(BATTLE.raf); clearInterval(btTimer); muffle(false); $('#bStamp').hidden = true;
   $('#battle').hidden = true; modes.battle = false; BATTLE.phase = 'menu'; music.mode = 'walk'; keys.clear();
   if (BATTLE.npc) BATTLE.npc.spotted = true;
   if (state.names.length && caughtCount() === state.names.length) setTimeout(() => dialog(['XETDEX COMPLETA! Todos os XETMON foram eternizados.', 'Edite a lista pra colocar nomes novos e continuar a resenha. VAPO VAPO VAPO!'], 'cidcidoso'), 800);
@@ -1221,7 +1334,7 @@ function updateAll() {
   const c = caughtCount(), t = state.names.length, pct = t ? c / t * 100 : 0;
   $('#goalCount').textContent = c; $('#goalTotal').textContent = t; $('#goalBar').style.width = pct + '%';
   $('#dexCount').textContent = c; $('#dexTotal').textContent = t; $('#dexBar').style.width = pct + '%';
-  $$('.points b').forEach(el => el.textContent = fmt(state.points));
+  $$('.points b').forEach(el => { const v = fmt(state.points); if (el.textContent !== v && el.textContent !== '0' && !reduced) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); } el.textContent = v; });
   renderDex(); renderRegions(); renderFeatured();
 }
 function renderDex() {
@@ -1333,15 +1446,54 @@ $('#film').onclick = () => { interact(); canvas.focus(); };
 canvas.addEventListener('pointerdown', () => canvas.focus());
 
 // ---------------------------------------------------------------- áudio: trilha 8-bit + efeitos sintetizados
-let audio, master, lofi, timer, beat = 0;
+// Mixagem:  trilha → compressor → filtro → duck → ganho da música ┐
+//           efeitos → ganho dos efeitos → filtro lo-fi             ├→ limitador → saída
+// A trilha vem masterizada muito alta (~-10 LUFS) e com muita variação; o compressor segura
+// os picos e o ganho padrão deixa ela uns 5 dB abaixo dos efeitos, pra captura e alertas aparecerem.
+const VOL_KEY = 'xet-hunt-audio', MUSIC_MAX = .5, SFX_MAX = 2.5;
+const vol = (() => {
+  try { const v = JSON.parse(localStorage.getItem(VOL_KEY)); if (v && Number.isFinite(v.music) && Number.isFinite(v.sfx)) return { music: clamp(v.music, 0, 100), sfx: clamp(v.sfx, 0, 100) }; } catch {}
+  return { music: 50, sfx: 80 };
+})();
+const curve = v => (v / 100) ** 2; // slider perceptual: metade do curso ≈ -12 dB
+let audio, master, mix, timer;
 const music = { on: false, mode: 'walk' };
+function buildMix(ac) {
+  const out = ac.createDynamicsCompressor(); // limitador de segurança: nada estoura
+  out.threshold.value = -4; out.knee.value = 0; out.ratio.value = 20; out.attack.value = .003; out.release.value = .25;
+  out.connect(ac.destination);
+  const sfxBus = ac.createGain(), lofi = ac.createBiquadFilter(); lofi.type = 'lowpass'; lofi.frequency.value = 5200;
+  sfxBus.connect(lofi); lofi.connect(out);
+  const comp = ac.createDynamicsCompressor(); comp.threshold.value = -26; comp.knee.value = 12; comp.ratio.value = 3; comp.attack.value = .02; comp.release.value = .35;
+  const tone = ac.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = 9000;
+  const duck = ac.createGain(), musicGain = ac.createGain();
+  comp.connect(tone); tone.connect(duck); duck.connect(musicGain); musicGain.connect(out);
+  sfxBus.gain.value = SFX_MAX * curve(vol.sfx); musicGain.gain.value = MUSIC_MAX * curve(vol.music);
+  return { out, sfxBus, musicIn: comp, tone, duck, musicGain };
+}
 function audioInit() {
   if (!audio) {
     audio = new (window.AudioContext || window.webkitAudioContext)();
-    lofi = audio.createBiquadFilter(); lofi.type = 'lowpass'; lofi.frequency.value = 5200;
-    master = audio.createGain(); master.gain.value = .22; master.connect(lofi); lofi.connect(audio.destination);
+    mix = buildMix(audio); master = mix.sfxBus;
+    try { audio.createMediaElementSource(track).connect(mix.musicIn); track.volume = 1; } catch { track.volume = .25 * curve(vol.music) / curve(50); }
   }
   return audio.resume();
+}
+function applyVolume() {
+  if (!audio) return; const t = audio.currentTime;
+  mix.musicGain.gain.setTargetAtTime(MUSIC_MAX * curve(vol.music), t, .05);
+  mix.sfxBus.gain.setTargetAtTime(SFX_MAX * curve(vol.sfx), t, .05);
+}
+// Abaixa a trilha enquanto toca algo importante (captura, alerta, voz) e devolve devagar.
+function duck(db = -8, hold = 1.2) {
+  if (!audio) return; const g = mix.duck.gain, t = audio.currentTime, v = 10 ** (db / 20);
+  if (g.cancelAndHoldAtTime) g.cancelAndHoldAtTime(t); else { g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); }
+  g.linearRampToValueAtTime(v, t + .08); g.setValueAtTime(v, t + .08 + hold); g.linearRampToValueAtTime(1, t + .08 + hold + .7);
+}
+// Durante a mira a trilha fica abafada, como se o Cid prendesse a respiração.
+function muffle(on) {
+  if (!audio) return; const f = mix.tone.frequency, t = audio.currentTime;
+  f.cancelScheduledValues(t); f.setTargetAtTime(on ? 1000 : 9000, t, on ? .06 : .2);
 }
 function tone(freq, at, dur, type = 'sine', vol = .3, slide) {
   const o = audio.createOscillator(), g = audio.createGain(); o.type = type; o.frequency.setValueAtTime(freq, at);
@@ -1356,7 +1508,7 @@ function noise(at, dur, vol, freq = 2500, type = 'highpass') {
   s.connect(f); f.connect(g); g.connect(master); s.start(at);
 }
 // Trilha 8-bit do projeto (~135 BPM). Na gravação ela acelera um pouco pra dar tensão.
-const track = new Audio('audio/trilha-8bit.mp3'); track.loop = true; track.preload = 'auto'; track.volume = .5;
+const track = new Audio('audio/trilha-8bit.mp3'); track.loop = true; track.preload = 'auto';
 if ('preservesPitch' in track) track.preservesPitch = false;
 function tick() {
   if (!music.on || document.hidden || track.paused) return;
@@ -1366,8 +1518,10 @@ let ptVoice = null;
 function pickVoice() { if (!('speechSynthesis' in window)) return; const vs = speechSynthesis.getVoices(); ptVoice = vs.find(v => /pt[-_]BR/i.test(v.lang)) || vs.find(v => /^pt/i.test(v.lang)) || null; }
 if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
 function speak(text, rate = 1.15) {
-  if (!music.on || !('speechSynthesis' in window) || document.hidden) return;
-  const u = new SpeechSynthesisUtterance(text); u.lang = 'pt-BR'; if (ptVoice) u.voice = ptVoice; u.rate = rate; u.pitch = .7; u.volume = .5;
+  if (!music.on || !('speechSynthesis' in window) || document.hidden || !vol.sfx) return;
+  const u = new SpeechSynthesisUtterance(text); u.lang = 'pt-BR'; if (ptVoice) u.voice = ptVoice; u.rate = rate; u.pitch = .7;
+  u.volume = clamp(.6 * Math.sqrt(curve(vol.sfx) / curve(80)), 0, 1);
+  u.onstart = () => duck(-10, Math.min(4, .25 + text.length * .07));
   speechSynthesis.cancel(); speechSynthesis.speak(u);
 }
 function talk(ms) { const el = $('#facecam'); el.classList.add('talk'); setTimeout(() => el.classList.remove('talk'), ms); }
@@ -1385,27 +1539,35 @@ function catMeow(c) {
   c.say = 1.4; c.word = pick(['miau', 'miaau~', 'mrrau', 'miii']);
   if (!audio || !music.on) return;
   const dist = Math.hypot(player.x - c.x, player.y - c.y) / T;
-  meow(clamp(.16 - dist * .008, .025, .16));
+  meow(clamp(.1 - dist * .006, .012, .1));
   if (dist < 10 && Math.random() < .3) chatSay(pick(npcs).name, pick(['GATINHOOO 😻', 'pega o gato cid', 'miau', 'filma o gato!!', 'é o gato da live', 'pspspsps']), null);
 }
-function sfx(kind) {
+// Níveis calibrados com OfflineAudioContext: efeitos de jogo (captura, alerta, encontro) ficam
+// ~5 dB acima da trilha; ruídos de ambiente (passo, digitação, grama) bem abaixo dela.
+let stepFoot = 0;
+function sfx(kind, arg) {
   if (!audio || !music.on) return; const t = audio.currentTime;
   const S = {
-    bump: () => tone(90, t, .08, 'square', .12),
-    type: () => tone(1200, t, .02, 'square', .03),
-    spot: () => { tone(988, t, .06, 'square', .07); tone(1319, t + .07, .1, 'square', .07); },
-    encounter: () => [784, 659, 523, 392, 523, 659, 784, 1047].forEach((f, i) => tone(f, t + i * .06, .08, 'square', .07)),
-    beep: () => tone(1568, t, .06, 'square', .06),
-    shutter: () => { noise(t, .05, .4, 3000); noise(t + .07, .04, .3, 3000); },
-    suck: () => tone(300, t, .5, 'sawtooth', .08, 1800),
-    tick: () => { tone(220, t, .06, 'square', .12); noise(t, .04, .2, 2000); },
-    caught: () => [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, t + i * .09, .16, 'square', .08)),
-    alert: () => [659, 880, 1175].forEach((f, i) => tone(f, t + i * .08, .25, 'triangle', .1)),
-    honk: () => { tone(415, t, .12, 'square', .07); tone(415, t + .18, .2, 'square', .07); },
+    bump: () => tone(90, t, .07, 'square', .07),
+    type: () => tone(1200, t, .02, 'square', .06),
+    step: () => { stepFoot ^= 1; if (arg === 'grass') noise(t, .07, .1, 1400 + stepFoot * 300, 'bandpass'); else { noise(t, .03, .07, stepFoot ? 700 : 900, 'bandpass'); tone(stepFoot ? 110 : 98, t, .04, 'sine', .1); } },
+    spot: () => { tone(988, t, .06, 'square', .06); tone(1319, t + .07, .12, 'square', .06); },
+    encounter: () => { duck(-9, .7); [784, 659, 523, 392, 523, 659, 784, 1047].forEach((f, i) => tone(f, t + i * .06, .08, 'square', .06)); },
+    beep: () => tone(1568, t, .06, 'square', .1),
+    shutter: () => { noise(t, .05, .14, 3000); noise(t + .07, .04, .1, 3000); tone(2400, t, .02, 'square', .03); },
+    suck: () => tone(300, t, .5, 'sawtooth', .06, 1800),
+    tick: () => { tone(220, t, .06, 'square', .11); noise(t, .04, .12, 2000); },
+    caught: () => { duck(-10, 1.1); [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, t + i * .09, .16, 'square', .07)); },
+    perfect: () => { [1319, 1568, 2093, 2637].forEach((f, i) => tone(f, t + i * .045, .14, 'triangle', .09)); noise(t, .25, .03, 6000); },
+    miss: () => { tone(330, t, .22, 'square', .08, 150); tone(165, t + .02, .25, 'triangle', .11, 80); },
+    combo: () => { const k = clamp(arg || 2, 2, 6); for (let i = 0; i < k; i++) tone(660 * 2 ** (i / 6), t + i * .05, .07, 'square', .07); },
+    zone: () => tone(1760, t, .025, 'triangle', .1),
+    alert: () => { duck(-8, .9); [659, 880, 1175].forEach((f, i) => tone(f, t + i * .08, .25, 'triangle', .12)); },
+    honk: () => { tone(415, t, .12, 'square', .05); tone(415, t + .18, .2, 'square', .05); },
     flap: () => { noise(t, .08, .1, 1500, 'bandpass'); noise(t + .1, .08, .08, 1500, 'bandpass'); },
-    laugh: () => [0, 1, 2, 3].forEach(i => tone(500 - i * 30, t + i * .1, .07, 'triangle', .08)),
-    run: () => tone(600, t, .3, 'triangle', .07, 150),
-    meow: () => meow(.12)
+    laugh: () => [0, 1, 2, 3].forEach(i => tone(500 - i * 30, t + i * .1, .07, 'triangle', .13)),
+    run: () => tone(600, t, .3, 'triangle', .12, 150),
+    meow: () => meow(.1)
   };
   S[kind] && S[kind]();
 }
@@ -1421,6 +1583,16 @@ async function toggleSound(force) {
 }
 $('#sound').onclick = () => toggleSound();
 document.addEventListener('visibilitychange', () => { keys.clear(); if (!audio || !music.on) return; if (document.hidden) { track.pause(); audio.suspend(); if ('speechSynthesis' in window) speechSynthesis.cancel(); } else { audio.resume(); track.play().catch(() => {}); } });
+// mixer: dois sliders (música / efeitos), salvos neste navegador
+function syncMixer() {
+  $('#volMusic').value = vol.music; $('#volSfx').value = vol.sfx;
+  $('#volMusicOut').textContent = vol.music + '%'; $('#volSfxOut').textContent = vol.sfx + '%';
+}
+let previewT = 0;
+$('#volMusic').addEventListener('input', e => { vol.music = +e.target.value; syncMixer(); applyVolume(); });
+$('#volSfx').addEventListener('input', e => { vol.sfx = +e.target.value; syncMixer(); applyVolume(); if (performance.now() - previewT > 140) { previewT = performance.now(); sfx('beep'); } });
+$$('#mixer input').forEach(i => i.addEventListener('change', () => { try { localStorage.setItem(VOL_KEY, JSON.stringify(vol)); } catch {} }));
+syncMixer();
 
 // ---------------------------------------------------------------- tutorial interativo
 const tut = { on: false, i: 0, steps: 0, runSteps: 0, read: false, captured: false, done: false };
@@ -1430,7 +1602,7 @@ const TUTORIAL = [
   { icon: '🏛️', title: 'Curiosidade de SP', text: 'Volte pro vão do MASP, fique de frente pro prédio (ou qualquer monumento, placa ou banca) e aperte E / A para ler.', check: () => tut.read },
   { icon: '📍', title: 'Rastreie um XETMON', text: 'Digite !onde no chat, clique numa região da barra lateral ou use o botão abaixo. A seta amarela aponta o XETMON mais perto.', action: ['📍 Rastrear agora', () => findNearest()], check: () => !!target && !isCaught(target.name) },
   { icon: '🏃', title: 'Persiga o XETMON', text: 'Quando você chega perto, ele foge apontando e gritando "CALOTEIRO!" ou "CARECA!". Corra atrás: ele cansa e você alcança. Encoste nele!', check: () => modes.battle },
-  { icon: '🎥', title: 'Filme o nome', text: 'Escolha FILMAR e aperte E / Espaço / A quando a agulha amarela passar na faixa roxa. ZOAR alarga a faixa, SALVE deixa a agulha mais lenta.', check: () => tut.captured },
+  { icon: '🎥', title: 'Filme o nome', text: 'Escolha FILMAR e aperte E / Espaço / A quando a agulha amarela passar na faixa roxa. No miolo branco é PERFEITO (+50 ◆). ZOAR alarga a faixa, SALVE deixa a agulha mais lenta.', check: () => tut.captured },
   { icon: '🏆', title: 'Tá pronto, Cidoso!', text: 'Cada XETMON filmado vira figurinha na XETDEX (tecla X). Use "Editar XET" pra atualizar a lista do chat. Bora completar tudo!', final: true }
 ];
 function startTutorial() {
@@ -1478,10 +1650,13 @@ function startGame(withSound) {
 $('#startSound').onclick = () => startGame(true);
 $('#startMute').onclick = () => startGame(false);
 
+// O loop pausa quando o player sai da tela (ex.: rolando a XETDEX).
+let onScreen = true;
+if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; if (!onScreen) keys.clear(); }).observe($('#stage'));
 let last = performance.now();
 function frame(now) {
   const dt = Math.min((now - last) / 1000, .05); last = now;
-  if (!document.hidden) { update(dt); draw(); tutorialCheck(); }
+  if (!document.hidden && onScreen) { update(dt); updateCamera(dt); draw(); tutorialCheck(); }
   if (startedAt) { const s = Math.floor((now - startedAt) / 1000); $('#uptime').textContent = [s / 3600, (s / 60) % 60, s % 60].map(v => String(Math.floor(v)).padStart(2, '0')).join(':'); }
   requestAnimationFrame(frame);
 }

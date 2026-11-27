@@ -1,9 +1,16 @@
 // Portão de senha do XETMON (Vercel Routing Middleware, roda no servidor).
 // Nenhum arquivo do jogo é servido sem o cookie de acesso.
+//
+// Os segredos ficam nas variáveis de ambiente do projeto "xetmon" no Vercel, nunca no código
+// (o repositório é público):
+//   XETMON_PASSWORD_SHA256  sha256 em hex da senha
+//   XETMON_TOKEN            valor aleatório do cookie de acesso; trocar desloga todo mundo
+// Se alguma faltar, o portão fica fechado para todos.
 
-const PASSWORD_SHA256 = '59e948a951a0f61bbf69e70e6ec3963b702449177e9ee6ca6d0aac520d159b22';
+const PASSWORD_SHA256 = (process.env.XETMON_PASSWORD_SHA256 || '').trim().toLowerCase();
+const TOKEN = (process.env.XETMON_TOKEN || '').trim();
+const CONFIGURED = /^[0-9a-f]{64}$/.test(PASSWORD_SHA256) && TOKEN.length >= 32;
 const COOKIE = 'xetmon_acesso';
-const TOKEN = '3856c869f27331c00cfd528fbe2af796792e9d6a9002d9ae';
 const MAX_AGE = 60 * 60 * 24 * 30;
 
 export const config = { matcher: '/:path*' };
@@ -14,6 +21,7 @@ async function sha256(text) {
 }
 
 function hasAccess(request) {
+  if (!CONFIGURED) return false;
   const cookies = request.headers.get('cookie') || '';
   return cookies.split(/;\s*/).includes(`${COOKIE}=${TOKEN}`);
 }
@@ -68,7 +76,7 @@ export default async function middleware(request) {
   if (url.pathname === '/__acesso' && request.method === 'POST') {
     const form = await request.formData().catch(() => null);
     const senha = form ? String(form.get('senha') || '') : '';
-    if ((await sha256(senha)) === PASSWORD_SHA256) {
+    if (CONFIGURED && (await sha256(senha)) === PASSWORD_SHA256) {
       return new Response(null, {
         status: 303,
         headers: {
