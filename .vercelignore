@@ -1,0 +1,3 @@
+# Vale só para o projeto Vercel "portfolio", que publica a raiz do repositório.
+# O XETMON tem projeto próprio com portão de senha (xetmon.vercel.app); aqui ele não é publicado.
+/portfolio_claude/xetmon/
