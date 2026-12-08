@@ -14,8 +14,8 @@ portfolio/
     frame.css           # a moldura visual comum a todas as páginas
     frame.js            # monta seletor de cases, "próximo case", grade e injeta o chat do site
     cases.js            # REGISTRO de cases: a única lista de trabalhos e dos 5 segmentos
-    segment.css          # apresentação em tela cheia (hero + capas com parallax) das páginas de segmento
-    segment.js           # motor da página de segmento: lê cases.js e monta o hero + a sequência de capas
+    segment.css          # páginas de segmento: layout "índice" (topo + lista de cases) e as capas em tela cheia da home
+    segment.js           # motor da página de segmento: lê cases.js e monta o topo + a lista de cases
     chat-widget.css / .js  # avatar flutuante com mini-chat; mensagens vão e voltam pelo Telegram do Erik
   segmentos/
     uxui.html, tabletop.html, games.html, design-grafico.html, audiovisual.html
@@ -50,12 +50,14 @@ Clicar num segmento abre a página dele em `segmentos/<id>.html`. Não há mais 
 
 ## Página de segmento (`segmentos/*.html`)
 
-Cada uma das 5 páginas é só uma casca HTML (nav + `<section data-seg-hero>` + `<div data-seg-track>`, veja `segmentos/uxui.html` como referência); `shared/segment.js` lê `window.PORTFOLIO_GROUPS`/`PORTFOLIO_CASES` pelo `data-segment` do `<body>` e monta:
+Cada uma das 5 páginas é só uma casca HTML (nav + `<section data-seg-hero>` + `<div data-seg-track>`, veja `segmentos/uxui.html` como referência); `shared/segment.js` lê `window.PORTFOLIO_GROUPS`/`PORTFOLIO_CASES` pelo `data-segment` do `<body>`. Com `data-seg-layout="index"` no `<body>` (as 5 páginas usam), monta o layout "índice":
 
-1. **Hero** — ícone, título, descrição, KPI e dois botões: o currículo A4 daquele segmento e "Todos os segmentos". O botão do currículo abre um menu com Português e English, cada um com "Ver" (página A4) e "PDF" (download). Ele lê o campo `cv` em `PORTFOLIO_GROUPS` (`shared/cases.js`): o caminho-base sem extensão, ex. `../curriculo_uxui_a4`, que resolve para `<cv>.html`, `<cv>_en.html`, `<cv>.pdf` e `<cv>_en.pdf` na raiz. Ao mudar o texto de um currículo, gere de novo o PDF correspondente (Chrome headless com `--print-to-pdf --no-pdf-header-footer`, servindo a pasta) e confira que saiu com 1 página. Termina num botão redondo de seta pra baixo (`.seg-scroll-cue`) que rola até o primeiro case.
-2. **Sequência de capas** — um `<section>` por case do grupo, 100vw×100vh, com `scroll-snap` (rola de um pro outro sem ponto intermediário), fade/escala ao entrar na tela (`IntersectionObserver` + classe `.in-view`) e parallax no fundo (desloca mais devagar que o scroll). Cada capa linka pro case completo. Em `prefers-reduced-motion`, o parallax e as transições somem e todas as capas já aparecem no estado final.
+1. **Topo** — curto e alinhado à esquerda, sem ícone, brilho nem seta: "← Todos os segmentos", o nome do segmento e, ao lado, a descrição (`desc`) com uma ficha: número de projetos (e quantos são conceito, contados pela tag `Conceito`), links do currículo e, se houver `imdb`, a filmografia. O currículo lê o campo `cv` em `PORTFOLIO_GROUPS` (`shared/cases.js`): o caminho-base sem extensão, ex. `../curriculo_uxui_a4`, que resolve para `<cv>.html`, `<cv>_en.html`, `<cv>.pdf` e `<cv>_en.pdf` na raiz. Ao mudar o texto de um currículo, gere de novo o PDF correspondente (Chrome headless com `--print-to-pdf --no-pdf-header-footer`, servindo a pasta) e confira que saiu com 1 página.
+2. **Lista de cases** — uma linha por case do grupo: número, título, tags, descrição e "Ver case completo" ao lado da capa (no celular, a capa vem em cima), nunca por cima dela. Case com a tag `Conceito` ganha o rótulo visível "Conceito". Rolagem normal: sem snap, parallax nem animação de entrada; só um zoom leve na capa no hover, desligado em `prefers-reduced-motion`.
 
-Para adicionar um segmento novo: acrescente um objeto em `PORTFOLIO_GROUPS` (`id`, `label`, `icon`, `color`, `cv`, `desc`, `kpi`) e copie um dos arquivos de `segmentos/` trocando só `data-segment` e os textos do `<title>`/nav — o nome do arquivo deve ser `segmentos/<id>.html`, igual ao `id` do grupo.
+Sem o atributo, `segment.js` ainda monta o layout antigo (hero centralizado + capas em tela cheia com scroll-snap e parallax). A sequência de capas em tela cheia continua em uso na home.
+
+Para adicionar um segmento novo: acrescente um objeto em `PORTFOLIO_GROUPS` (`id`, `label`, `icon`, `color`, `cv`, `desc`; `kpi` só aparece no layout antigo) e copie um dos arquivos de `segmentos/` trocando só `data-segment` e os textos do `<title>`/nav — o nome do arquivo deve ser `segmentos/<id>.html`, igual ao `id` do grupo.
 
 ## Chat do site
 

@@ -143,3 +143,56 @@ body.seg-body .pf-nav .pf-cases a{ color:#fff }
   .seg-case-bg, .seg-case-content{ transition:none; opacity:1; transform:none }
   .seg-track{ scroll-snap-type:none }
 }
+
+/* ==========================================================================
+   Layout "índice" (<body data-seg-layout="index">), em teste em UX/UI.
+   Topo curto alinhado à esquerda, sem ícone nem brilho; lista editorial com
+   o texto ao lado da capa. A cor do segmento aparece só em detalhes.
+   ========================================================================== */
+.segx-head{ color:#fff; padding:clamp(28px,5vw,56px) 0 clamp(36px,5vw,64px); border-bottom:1px solid rgba(255,255,255,.12) }
+.segx-back{ display:inline-block; font:500 14px/1 var(--pf-sans); color:rgba(255,255,255,.62); text-decoration:none; margin-bottom:clamp(28px,5vw,56px) }
+.segx-back:hover{ color:#fff }
+.segx-head-grid{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(24px,5vw,72px); align-items:end }
+.segx-head h1{ color:#fff; margin:0; font-size:clamp(64px,11vw,148px); line-height:.9 }
+.segx-lede{ margin:0; font:400 clamp(17px,1.6vw,20px)/1.55 var(--pf-sans); color:rgba(255,255,255,.78); max-width:44ch }
+.segx-meta{ margin:28px 0 0; display:grid; gap:10px; font:400 14px/1.4 var(--pf-sans) }
+.segx-meta > div{ display:grid; grid-template-columns:96px 1fr; gap:12px; padding-top:10px; border-top:1px solid rgba(255,255,255,.12) }
+.segx-meta dt{ color:rgba(255,255,255,.5) }
+.segx-meta dd{ margin:0; color:#fff }
+.segx-meta a{ color:#fff; text-decoration:underline; text-decoration-color:color-mix(in srgb, var(--seg-color) 80%, #fff); text-underline-offset:3px }
+.segx-meta a:hover{ text-decoration-thickness:2px }
+.segx-sep{ margin:0 10px; color:rgba(255,255,255,.3) }
+.segx-meta a.segx-pdf{ font-size:12px; color:rgba(255,255,255,.7); margin-left:2px }
+
+.segx-list{ padding-bottom:clamp(48px,8vw,120px) }
+.segx-list ol{ list-style:none; margin:0; padding:0 }
+.segx-list li{ border-bottom:1px solid rgba(255,255,255,.12) }
+.segx-case{
+  display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:clamp(24px,4vw,56px);
+  padding:clamp(28px,4vw,48px) 0; color:#fff; text-decoration:none; align-items:start;
+}
+.segx-case-text{ display:flex; flex-direction:column; min-height:100% }
+.segx-num{ font:500 13px/1 var(--pf-sans); color:rgba(255,255,255,.45); font-variant-numeric:tabular-nums; margin-bottom:18px }
+.segx-case h2{ color:#fff; margin:0 0 12px; font-size:clamp(30px,3.6vw,46px) }
+.segx-tags{ margin:0 0 16px; font:400 14px/1.5 var(--pf-sans); color:rgba(255,255,255,.55) }
+.segx-tags b{ font-weight:600; color:#fff; margin-right:8px; padding:2px 7px; border:1px solid rgba(255,255,255,.35); border-radius:4px; font-size:12px; letter-spacing:.02em }
+.segx-blurb{ margin:0; font:400 16px/1.6 var(--pf-sans); color:rgba(255,255,255,.78); max-width:46ch }
+.segx-link{ margin-top:auto; padding-top:24px; font:600 15px/1 var(--pf-sans); color:#fff }
+.segx-link span{ display:inline-block; transition:transform .3s var(--pf-ease) }
+.segx-pic{ display:block; aspect-ratio:16/10; overflow:hidden; border-radius:6px; background:#1a1e25 }
+.segx-pic img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .6s var(--pf-ease) }
+.segx-case:hover .segx-pic img,.segx-case:focus-visible .segx-pic img{ transform:scale(1.025) }
+.segx-case:hover .segx-link span,.segx-case:focus-visible .segx-link span{ transform:translateX(4px) }
+.segx-case:hover h2{ text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:6px; text-decoration-color:var(--seg-color) }
+.segx-case:focus-visible{ outline:2px solid #fff; outline-offset:6px }
+
+@media (max-width:860px){
+  .segx-head-grid{ grid-template-columns:1fr; align-items:start }
+  .segx-case{ grid-template-columns:1fr }
+  .segx-pic{ order:-1 }
+  .segx-link{ padding-top:18px }
+}
+@media (prefers-reduced-motion:reduce){
+  .segx-pic img,.segx-link span{ transition:none }
+  .segx-case:hover .segx-pic img,.segx-case:focus-visible .segx-pic img{ transform:none }
+}

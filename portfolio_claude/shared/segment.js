@@ -32,6 +32,13 @@
       '<div class="seg-cv-menu">' + row('pt-BR', 'Português', 'Ver', base) + row('en', 'English', 'View', base + '_en') + '</div></details>';
   }
 
+  // Layout "índice" (em teste, só em segmentos/uxui.html): topo curto e
+  // alinhado à esquerda + lista editorial de cases, sem rolagem presa.
+  if (g && document.body.getAttribute('data-seg-layout') === 'index') {
+    renderIndexLayout();
+    return;
+  }
+
   var hero = g && document.querySelector('[data-seg-hero]');
   if (hero) {
     hero.innerHTML =
@@ -133,6 +140,80 @@
   window.addEventListener('portfolio-lang-change', function(e){
     renderTrack(e.detail ? e.detail.lang : null);
   });
+
+  /* ---------- Layout "índice" ----------
+     Topo: voltar, nome do segmento, a descrição do grupo e uma ficha com o
+     número de projetos (quantos são conceito, pela tag "Conceito") e os
+     links do currículo. Lista: cada case numa linha, texto ao lado da capa
+     (nunca por cima), com o rótulo "Conceito" quando for o caso.
+     Sem parallax, sem snap, sem captura de rolagem; texto não se move. */
+  function renderIndexLayout(){
+    var UI = {
+      pt: { back:'Todos os segmentos', projects:'Projetos', of:'conceito', ofs:'conceitos', cv:'Currículo', view:'Ver', film:'Filmografia', link:'Ver case completo', concept:'Conceito' },
+      en: { back:'All segments', projects:'Projects', of:'concept', ofs:'concepts', cv:'Résumé', view:'View', film:'Filmography', link:'View full case', concept:'Concept' },
+      es: { back:'Todos los segmentos', projects:'Proyectos', of:'concepto', ofs:'conceptos', cv:'Currículum', view:'Ver', film:'Filmografía', link:'Ver caso completo', concept:'Concepto' },
+      fr: { back:'Tous les segments', projects:'Projets', of:'concept', ofs:'concepts', cv:'CV', view:'Voir', film:'Filmographie', link:'Voir le projet', concept:'Concept' }
+    };
+    var hero = document.querySelector('[data-seg-hero]');
+    var track = document.querySelector('[data-seg-track]');
+    var isConcept = function(c){ return (c.tags || []).indexOf('Conceito') > -1 };
+    var pad = function(n){ return String(n).padStart(2,'0') };
+
+    function render(lang){
+      lang = lang || (window.PORTFOLIO_I18N && window.PORTFOLIO_I18N.getLang ? window.PORTFOLIO_I18N.getLang() : 'pt');
+      var t = UI[lang] || UI.pt;
+      var nConcept = cases.filter(isConcept).length;
+      var count = cases.length + (nConcept ? ' · ' + nConcept + ' ' + (nConcept > 1 ? t.ofs : t.of) : '');
+      var cvLinks = g.cv
+        ? '<a href="' + esc(g.cv) + '.html" lang="pt-BR">Português</a> <a class="segx-pdf" href="' + esc(g.cv) + '.pdf" download aria-label="Português, PDF">PDF</a>' +
+          '<span class="segx-sep" aria-hidden="true">/</span>' +
+          '<a href="' + esc(g.cv) + '_en.html" lang="en">English</a> <a class="segx-pdf" href="' + esc(g.cv) + '_en.pdf" download aria-label="English, PDF">PDF</a>'
+        : '';
+
+      if (hero) {
+        hero.className = 'segx-head';
+        hero.innerHTML =
+          '<div class="wrap">' +
+            '<a class="segx-back" href="' + root + 'index.html"><span aria-hidden="true">←</span> ' + esc(t.back) + '</a>' +
+            '<div class="segx-head-grid">' +
+              '<h1>' + esc(g.label) + '</h1>' +
+              '<div class="segx-head-side">' +
+                '<p class="segx-lede">' + esc(g.desc) + '</p>' +
+                '<dl class="segx-meta">' +
+                  '<div><dt>' + esc(t.projects) + '</dt><dd>' + esc(count) + '</dd></div>' +
+                  (cvLinks ? '<div><dt>' + esc(t.cv) + '</dt><dd>' + cvLinks + '</dd></div>' : '') +
+                  (g.imdb ? '<div><dt>' + esc(t.film) + '</dt><dd><a href="' + esc(g.imdb) + '" target="_blank" rel="noopener">IMDb ↗</a></dd></div>' : '') +
+                '</dl>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+      }
+
+      if (track) {
+        track.className = 'segx-list wrap';
+        track.innerHTML = '<ol>' + cases.map(function(c, i){
+          var title = c.displayTitle || c.title;
+          var blurb = c.displayBlurb || c.blurb;
+          var tags = (c.displayTags || c.tags || []).filter(function(x, k){ return (c.tags || [])[k] !== 'Conceito' }).slice(0,3);
+          var mob = c.coverMobile ? '<source media="(max-width: 700px)" srcset="' + root + esc(c.coverMobile) + '">' : '';
+          return '<li><a class="segx-case" href="' + root + c.slug + '/index.html">' +
+            '<div class="segx-case-text">' +
+              '<span class="segx-num">' + pad(i+1) + '</span>' +
+              '<h2>' + esc(title) + '</h2>' +
+              '<p class="segx-tags">' + (isConcept(c) ? '<b>' + esc(t.concept) + '</b>' : '') + tags.map(esc).join(', ') + '</p>' +
+              '<p class="segx-blurb">' + esc(blurb) + '</p>' +
+              '<span class="segx-link">' + esc(t.link) + ' <span aria-hidden="true">→</span></span>' +
+            '</div>' +
+            '<picture class="segx-pic">' + mob +
+              '<img src="' + root + esc(c.cover) + '" alt="" loading="' + (i < 2 ? 'eager' : 'lazy') + '">' +
+            '</picture>' +
+          '</a></li>';
+        }).join('') + '</ol>';
+      }
+    }
+    render();
+    window.addEventListener('portfolio-lang-change', function(e){ render(e.detail ? e.detail.lang : null) });
+  }
 
   // Parallax: o fundo de cada case se desloca mais devagar que o scroll.
   var ticking = false;
