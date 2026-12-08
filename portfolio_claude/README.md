@@ -44,7 +44,7 @@ Rode o comando **dentro desta pasta** e abra http://localhost:8000.
 
 ## Página inicial
 
-A home (`index.html`) é só a landing: um cabeçalho fino (nome, idioma, botão "Ver currículo", contato), o logo ERIK com o vídeo vazando pela máscara e, abaixo dele, um índice tipográfico dos 5 segmentos de `PORTFOLIO_GROUPS`: o nome em Fraunces e o número de cases ao lado, sem ícone; a cor do segmento só aparece no sublinhado do hover. A seta redonda leva à sequência de capas em tela cheia com todos os cases. Tudo é montado a partir de `shared/cases.js` — não edite a lista de segmentos à mão em `index.html`.
+A home (`index.html`) é só a landing: um cabeçalho fino (idioma, botão "Ver currículo", contato; sem nome nem cargo, porque o logo já diz quem é), o logo ERIK com o vídeo vazando pela máscara e, abaixo dele, um botão por segmento de `PORTFOLIO_GROUPS`: círculo na cor do segmento com o ícone, o nome e o número de cases. A seta redonda leva à sequência de capas em tela cheia com todos os cases. Tudo é montado a partir de `shared/cases.js` — não edite a lista de segmentos à mão em `index.html`.
 
 O botão "Ver currículo" abre o currículo num modal: uma folha sóbria na tipografia da moldura (títulos em Fraunces, texto em Inter, links sublinhados), sem ícones, chips nem cartões coloridos.
 

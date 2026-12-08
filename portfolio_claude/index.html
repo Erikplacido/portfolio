@@ -17,7 +17,7 @@
      Home — tela branca; o vídeo aparece só através do logo (máscara CSS).
      assets/home-logo-mask.png  alfa do logo ERIK + Plácido → janela do vídeo
      assets/home-assinatura.png assinatura "Plácido" em amarelo, por cima
-     Abaixo do logo: índice dos 5 segmentos (PORTFOLIO_GROUPS) → segmentos/*.html.
+     Abaixo do logo: 5 botões, um por segmento (PORTFOLIO_GROUPS) → segmentos/*.html.
      O botão redondo de seta usa a mesma técnica de máscara de vídeo e rola
      pra uma sequência em tela cheia com TODOS os cases (shared/segment.js).
      ========================================================================== */
@@ -30,7 +30,6 @@
   .home-contact{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:99px;border:1px solid var(--pf-line);font-size:13px;font-weight:600;text-decoration:none;transition:border-color .3s,background .3s,color .3s}
   .home-contact:hover{background:var(--pf-ink);border-color:var(--pf-ink);color:#fff}
   .home-top-actions{display:flex;gap:8px;align-items:center;flex-shrink:0}
-  @media(max-width:600px){.home-top .pf-id span{display:none}}
   @media(max-width:480px){
     .home-top .wrap{gap:8px}
     .pf-lang-btn{padding:4px 6px;font-size:10px}
@@ -55,13 +54,19 @@
   .home-btn.ghost{background:transparent;color:var(--pf-ink)}
   .home-btn.ghost:hover{background:var(--pf-ink);color:#fff}
 
-  /* ---------- índice dos 5 segmentos: só tipografia; a cor do segmento aparece no sublinhado ---------- */
-  .home-seg-row{display:flex;flex-wrap:wrap;justify-content:center;gap:4px clamp(20px,3.2vw,44px);max-width:1040px}
-  .home-seg-btn{display:inline-flex;align-items:baseline;gap:6px;padding:6px 0;text-decoration:none;color:var(--pf-ink)}
-  .home-seg-name{font:400 clamp(22px,2.4vw,30px)/1.1 var(--pf-serif);letter-spacing:-.01em;text-decoration:underline 2px transparent;text-underline-offset:.22em;transition:text-decoration-color .25s}
-  .home-seg-btn:hover .home-seg-name,.home-seg-btn:focus-visible .home-seg-name{text-decoration-color:var(--c)}
-  .home-seg-count{font:500 12px/1 var(--pf-sans);color:var(--pf-ink-2);font-variant-numeric:tabular-nums}
-  .home-seg-btn.is-off{opacity:.4;cursor:not-allowed}
+  /* ---------- 5 botões de segmento ---------- */
+  .home-seg-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px}
+  .home-seg-btn{display:flex;flex-direction:column;align-items:center;gap:8px;width:92px;text-decoration:none;color:var(--pf-ink)}
+  .home-seg-ic{
+    width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:20px;color:#fff;
+    background:var(--c);box-shadow:0 14px 28px -14px color-mix(in srgb, var(--c) 70%, transparent);
+    transition:transform .3s var(--pf-ease),box-shadow .3s;
+  }
+  .home-seg-btn:hover .home-seg-ic,.home-seg-btn:focus-visible .home-seg-ic{transform:translateY(-3px) scale(1.05)}
+  .home-seg-name{font:600 12.5px/1.25 var(--pf-sans);text-align:center}
+  .home-seg-count{font-size:10.5px;color:var(--pf-ink-2)}
+  .home-seg-btn.is-off{opacity:.35;cursor:not-allowed;filter:grayscale(.6)}
+  .home-seg-btn.is-off .home-seg-ic{box-shadow:none;transform:none}
   .home-maint{max-width:520px;margin:0 auto 18px;padding:0 16px;text-align:center;font-size:14.5px;line-height:1.5;color:var(--pf-ink-2)}
 
   /* ---------- botão de rolar: mesma máscara de vídeo, redondo ---------- */
@@ -75,7 +80,7 @@
 
   @media (prefers-reduced-motion:reduce){
     .home-logo{animation:none}
-    .home-logo-video video,.home-btn,.home-seg-name{transition:none}
+    .home-logo-video video,.home-btn,.home-seg-ic{transition:none}
     .home-logo:hover .home-logo-video video{transform:scale(1.02)}
   }
 
@@ -179,7 +184,6 @@
 <div class="home">
   <header class="home-top">
     <div class="wrap">
-      <a class="pf-id" href="index.html">Erik Placido <span data-i18n="nav.id_role">/ UI/UX & AX Designer · Diretor de Arte</span></a>
       <div class="pf-lang-picker" role="group" aria-label="Language selection">
         <button type="button" class="pf-lang-btn active" data-lang="pt" aria-pressed="true" title="Português">PT</button>
         <button type="button" class="pf-lang-btn" data-lang="en" aria-pressed="false" title="English">EN</button>
@@ -609,7 +613,7 @@
 <script src="shared/frame.js"></script>
 <script src="shared/segment.js?v=4"></script>
 <script>
-  /* Índice dos 5 segmentos (PORTFOLIO_GROUPS), abaixo do logo: nome + número de cases. */
+  /* 5 botões de segmento (PORTFOLIO_GROUPS), abaixo do logo. */
   (function(){
     var cases = window.PORTFOLIO_CASES || [], groups = window.PORTFOLIO_GROUPS || [];
     var row = document.getElementById('home-seg-row');
@@ -632,6 +636,7 @@
         row.innerHTML = groups.map(function(g){
           var name = (GROUP_NAMES[g.id] && GROUP_NAMES[g.id][lang]) || g.label;
           return '<span class="home-seg-btn is-off" aria-disabled="true">' +
+            '<span class="home-seg-ic" style="--c:'+g.color+'" aria-hidden="true"><i class="fa-solid '+esc(g.icon)+'"></i></span>' +
             '<span class="home-seg-name">'+esc(name)+'</span>' +
             '<span class="home-seg-count" data-i18n="home.seg_soon">em breve</span>' +
           '</span>';
@@ -654,9 +659,10 @@
         var n = cases.filter(function(c){ return c.group===g.id }).length;
         var name = (GROUP_NAMES[g.id] && GROUP_NAMES[g.id][lang]) || g.label;
         var countText = n + ' ' + (n > 1 ? (lang === 'es' ? 'casos' : (lang === 'fr' ? 'projets' : 'cases')) : (lang === 'es' ? 'caso' : (lang === 'fr' ? 'projet' : 'case')));
-        return '<a class="home-seg-btn" href="segmentos/'+g.id+'.html" style="--c:'+g.color+'" aria-label="'+esc(name)+', '+countText+'">' +
+        return '<a class="home-seg-btn" href="segmentos/'+g.id+'.html">' +
+          '<span class="home-seg-ic" style="--c:'+g.color+'" aria-hidden="true"><i class="fa-solid '+esc(g.icon)+'"></i></span>' +
           '<span class="home-seg-name">'+esc(name)+'</span>' +
-          '<span class="home-seg-count" aria-hidden="true">'+n+'</span>' +
+          '<span class="home-seg-count">'+countText+'</span>' +
         '</a>';
       }).join('');
     }
