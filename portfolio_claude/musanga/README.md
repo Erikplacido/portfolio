@@ -8,7 +8,7 @@ Revisão de outubro de 2026: a página foi refeita em cima de `tela.psd` (`../Co
 
 | Seção | Conteúdo | Status das figuras |
 |---|---|---|
-| Hero | tese e ficha; capa com a ilustração da Musanga organizando a carga no refúgio (`assets/card.jpg`) | origem a confirmar com o autor (IA, ilustração própria ou mista) |
+| Hero | tese e ficha; capa com a ilustração da Musanga organizando a carga no refúgio (`assets/card.jpg`) | ilustração do autor |
 | 01 O jogo | premissa, três princípios, lista "O que este case demonstra", referências de mercado | — |
 | 02 Tooltip comparativo | cards Equipado × Novo item em HTML com pinos e anatomia em 7 pontos | recriação; valores das duas espadas vêm da arte |
 | 03 Grade (faixa assinatura) | tela interativa: vestir e tirar com o corpo em camadas, arrastar e soltar entre corpo e trouxa, girar, colisão, troca de arma, filtros com contagem, carga ao vivo; regras e modelo de dados | recriação sobre camadas do PSD |
