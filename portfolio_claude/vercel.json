@@ -29,6 +29,7 @@
     }
   ],
   "redirects": [
+    { "source": "/segmentos/:slug/", "destination": "/segmentos/:slug", "permanent": true },
     { "source": "/sanctum-armory", "destination": "/musanga", "permanent": true },
     { "source": "/sanctum-armory/:path*", "destination": "/musanga/:path*", "permanent": true },
     { "source": "/terraforming-mars", "destination": "/", "permanent": false },

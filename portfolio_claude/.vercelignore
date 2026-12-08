@@ -12,6 +12,9 @@ node_modules/
 # XETMON: projeto Vercel próprio (xetmon.vercel.app) com portão de senha; o portfólio não publica a pasta
 /xetmon/
 
+# Instagram: pacote de posts e o gerador; material de trabalho, não página do site
+/instagram/
+
 # pacotes de trabalho (pesados)
 /Untaforma_600ml_15092022_Pasta/
 /Super_Batalha_Pasta/
