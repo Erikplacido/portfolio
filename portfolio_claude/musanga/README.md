@@ -8,7 +8,7 @@ Revisão de outubro de 2026: a página foi refeita em cima de `tela.psd` (`../Co
 
 | Seção | Conteúdo | Status das figuras |
 |---|---|---|
-| Hero | tese e ficha; capa com a tela no estado inicial da recriação | camadas do PSD (arte gerada por IA e editada pelo autor) montadas pela própria tela interativa |
+| Hero | tese e ficha; capa com a ilustração da Musanga organizando a carga no refúgio (`assets/card.jpg`) | arte do autor para o jogo |
 | 01 O jogo | premissa, três princípios, lista "O que este case demonstra", referências de mercado | — |
 | 02 Tooltip comparativo | cards Equipado × Novo item em HTML com pinos e anatomia em 7 pontos | recriação; valores das duas espadas vêm da arte |
 | 03 Grade (faixa assinatura) | tela interativa: vestir e tirar com o corpo em camadas, arrastar e soltar entre corpo e trouxa, girar, colisão, troca de arma, filtros com contagem, carga ao vivo; regras e modelo de dados | recriação sobre camadas do PSD |
@@ -21,7 +21,7 @@ Revisão de outubro de 2026: a página foi refeita em cima de `tela.psd` (`../Co
 Gerados do PSD com `psd-tools` e Pillow:
 
 - `base.webp`: camada `Tela` (tela vazia) com quatro áreas retocadas por clonagem de textura para receber HTML: subtítulo da imbamba, valor e barra de carga, legenda de peso e coluna de filtros.
-- `capa.webp`: a tela interativa no estado inicial, renderizada a 2× com Chrome headless e reduzida para 2304 px (capa do hero). `../card.jpg` é um recorte 4:3 dela para o card da home.
+- `capa.webp`: a tela interativa no estado inicial, renderizada a 2× com Chrome headless e reduzida para 2304 px (era a capa do hero; hoje não é usada na página). `../card.jpg` é a ilustração da Musanga com a carga: capa do hero, card da home e imagem de compartilhamento.
 - `tela-completa.webp`: composição original do PSD, com as roupas no corpo e na trouxa ao mesmo tempo. Não é mais usada na página; fica como referência.
 - Corpo em camadas, na ordem do PSD (de baixo para cima): `corpo.webp` (camada `corpo+personagem` com o `brinco_equipado`, que não tem slot), `veste-blusa.webp`, `veste-calca.webp`, `veste-colar.webp`, `veste-sandalias.webp`, `veste-bandana.webp` (camadas `*_equipada`) e `braco.webp` (camadas `Camada 72` e `Camada 69 copiar`: o braço com a corrente, que fica por cima da calça). As coordenadas de cada camada estão no `style` das imagens em `index.html`.
 - Slots: `slot-vazio-<slot>.webp` são recortes do grupo `slots` (moldura com a silhueta de marcação); `slot-<item>.webp` juntam a moldura `bandana_slot_base` com o ícone `*_slot` do item. `slot-espada.webp` foi montado com a lâmina dos cards, girada como o sabre do PSD. O slot Cabeça começa 5 px abaixo do PSD para não cobrir a cedilha do rótulo.
