@@ -91,7 +91,7 @@ O portfólio precisa parecer um único corpo de trabalho, mas cada projeto tem s
 |---|---|
 | Navegação: monograma, links das seções, seletor de cases, barra de leitura | Mockups, telas, ilustrações, protótipos |
 | Abertura: eyebrow `Case 0X`, título serifado com uma frase em destaque, lede, ficha de 4 itens, capa de largura total (fora do `.wrap`) | Paleta de cores e fundos dos palcos |
-| Títulos de seção: eyebrow `0X · Nome`, Instrument Serif, lede em Inter | Fontes de exibição (ex.: pincel e pixel no Cobra Kai) |
+| Títulos de seção: eyebrow `0X · Nome`, Fraunces, lede em Inter | Fontes de exibição (ex.: pincel e pixel no Cobra Kai) |
 | Texto corrido (Inter), legendas, callouts, cards, pills | **Uma** faixa de largura total por case (Blue: app de campo em marinho; Cobra Kai: a luta em vermelho) |
 | Cores neutras, espaçamentos, raio de 28 px dos palcos | Animações e interações dos mockups |
 | Rodapé escuro com "Próximo case" e contato | |
@@ -231,7 +231,7 @@ Os dois cases existentes servem de referência (`blue-services`: demo de reserva
 | Classe | Uso |
 |---|---|
 | `.wrap` | largura máxima e margens laterais |
-| `.pf-nav`, `.pf-id`, `.pf-mono`, `.pf-links`, `.pf-cases[data-auto]`, `.pf-prog` | navegação |
+| `.pf-nav`, `.pf-id`, `.pf-links`, `.pf-cases[data-auto]`, `.pf-prog` | navegação |
 | `.pf-hero`, `.pf-meta`, `.pf-cover`, `.pf-tools` | abertura do case |
 | `.pf-sec`, `.pf-sec.alt` | seção (fundo padrão / branco) |
 | `.pf-head`, `.eyebrow` (com `<b>` na cor do case), `.lede` | cabeçalho de seção |
