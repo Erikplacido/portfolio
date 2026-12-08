@@ -339,11 +339,23 @@ window.PORTFOLIO_CASES_ALL = [
 (function(){
   /* /chronos-weave (sem barra) é servido como a pasta, mas aí os caminhos
      relativos (assets/, simulator.html) resolvem a partir da raiz e quebram.
-     Põe a barra antes da página carregar o resto. */
+     Põe a barra antes da página carregar o resto.
+     Só vale para página que é index.html de pasta: /segmentos/uxui e
+     /chronos-weave/simulator (cleanUrls de um .html) ficam sem barra, senão
+     os "../" deles apontam um nível acima do certo. A página diz a própria
+     profundidade pelos "../" do src deste script; se a URL estiver um nível
+     mais rasa que isso, faltou a barra. */
   var path = location.pathname;
-  if (location.protocol !== 'file:' && !/\/$/.test(path) && !/\.[^\/]*$/.test(path)) {
-    location.replace(path + '/' + location.search + location.hash);
-    return;
+  var me = document.currentScript;
+  if (me && location.protocol !== 'file:' && !/\/$/.test(path) && !/\.[^\/]*$/.test(path)) {
+    var ups = ((me.getAttribute('src') || '').match(/\.\.\//g) || []).length;
+    var root = new URL('..', me.src).pathname;              // raiz do site, onde está shared/
+    var dir = path.slice(0, path.lastIndexOf('/') + 1);     // pasta da URL atual
+    var depth = dir.indexOf(root) === 0 ? dir.slice(root.length).split('/').filter(Boolean).length : ups;
+    if (ups > depth) {
+      location.replace(path + '/' + location.search + location.hash);
+      return;
+    }
   }
 
   var ALL = window.PORTFOLIO_CASES_ALL;
