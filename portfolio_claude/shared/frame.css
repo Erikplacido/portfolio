@@ -192,6 +192,15 @@ figcaption b{color:var(--pf-ink)}
    anything, so text is never blank or sliding while someone skims the page */
 .rv,.rv.in{opacity:1;transform:none}
 
+/* Entre páginas: o círculo do segmento (view-transition-name: seg-<id>, na home
+   e no topo do segmento) viaja de um lugar ao outro; o resto só troca. Texto não
+   se move. Navegadores sem suporte navegam normalmente. */
+@media(prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-group(*){animation-duration:.45s;animation-timing-function:var(--pf-ease,cubic-bezier(.2,.7,.2,1))}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
+}
+
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .pf-next,.pf-btn{transition:none}

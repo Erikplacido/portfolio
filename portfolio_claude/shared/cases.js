@@ -28,29 +28,74 @@
      - cv: caminho-base do currículo A4 do segmento, sem extensão. O botão
        da página do segmento abre <cv>.html (PT) e <cv>_en.html (EN) e baixa
        <cv>.pdf e <cv>_en.pdf; os quatro arquivos ficam na raiz.
-     - desc / kpi: copy curta usada no topo da página do segmento. */
+     - desc / kpi: copy curta usada no topo da página do segmento.
+     - i18n: nome e desc nas outras línguas ({ en, es, fr }); em português
+       valem label e desc.
+     - paint: a "tinta" do segmento. O nome no topo da página é uma janela
+       para o vídeo da home (assets/home-video.mp4), e cada segmento olha
+       um pedaço diferente dele:
+         frame  1–8: quadro de partida (assets/paint/f0N.webp é esse quadro
+                parado, usado antes do vídeo tocar e nos números da lista)
+         x, y   0–1: onde a janela olha no quadro (0 = esquerda/topo)
+         zoom   quantas vezes o quadro é maior que o título (≥ 1.4)
+         tint   0–1: quanto da cor do segmento entra na pintura
+         floor  0–1: piso de luz; clareia os tons escuros sem tirar a cor,
+                pro título passar de 3:1 sobre o fundo (dev/contraste-tinta.js)
+         lift   brilho (1 = original)
+         rate   velocidade do vídeo (1 = normal)
+       Tudo o que aparece é recorte do vídeo real; nada é gerado. */
 window.PORTFOLIO_GROUPS = [
   { id: 'uxui',           label: 'UX/UI',            icon: 'fa-mobile-screen-button',
     color: '#0F766E', cv: '../curriculo_uxui_a4',
     desc: 'Fluxos de reserva, vistoria, ativação de cartão e pagamento, design systems e protótipos funcionais para web e mobile.',
-    kpi: 'Design systems · Protótipos em React · Web e mobile' },
+    kpi: 'Design systems · Protótipos em React · Web e mobile',
+    i18n: {
+      en: { name: 'UX/UI', desc: 'Booking, inspection, card activation and payment flows, design systems and working prototypes for web and mobile.' },
+      es: { name: 'UX/UI', desc: 'Flujos de reserva, inspección, activación de tarjeta y pago, design systems y prototipos funcionales para web y móvil.' },
+      fr: { name: 'UX/UI', desc: 'Parcours de réservation, d’inspection, d’activation de carte et de paiement, design systems et prototypes fonctionnels pour le web et le mobile.' }
+    },
+    paint: { frame: 1, x: 1, y: .8, zoom: 2.8, tint: .3, floor: .33, lift: 1.12, rate: 1 } },
   { id: 'tabletop',       label: 'Tabletop',         icon: 'fa-meeple',
     color: '#D97706', cv: '../curriculo_tabletop_a4',
     desc: 'Marca, ilustração, cartas, tabuleiros e manuais de jogos de tabuleiro, com ícones que se leem sem texto.',
-    kpi: 'Marca · Ilustração · Cartas e tabuleiros' },
+    kpi: 'Marca · Ilustração · Cartas e tabuleiros',
+    i18n: {
+      en: { name: 'Tabletop', desc: 'Branding, illustration, cards, boards and rulebooks for board games, with icons that read without text.' },
+      es: { name: 'Tabletop', desc: 'Marca, ilustración, cartas, tableros y manuales de juegos de mesa, con iconos que se entienden sin texto.' },
+      fr: { name: 'Tabletop', desc: 'Identité, illustration, cartes, plateaux et livrets de règles de jeux de société, avec des icônes lisibles sans texte.' }
+    },
+    paint: { frame: 4, x: .6, y: .35, zoom: 1.8, tint: .4, floor: .33, lift: 1.1, rate: .9 } },
   { id: 'games',          label: 'Games Digitais',   icon: 'fa-gamepad',
     color: '#E3120B', cv: '../curriculo_games_a4',
-    desc: 'Interface e arte de jogos: HUD, inventário, árvore de talentos e advergames jogáveis no navegador.',
-    kpi: 'HUD · Pixel art · Protótipos jogáveis' },
+    desc: 'Interface e arte de jogos: HUD, inventário e advergames jogáveis no navegador.',
+    kpi: 'HUD · Pixel art · Protótipos jogáveis',
+    i18n: {
+      en: { name: 'Digital Games', desc: 'Game interface and art: HUD, inventory and advergames playable in the browser.' },
+      es: { name: 'Juegos Digitales', desc: 'Interfaz y arte de juegos: HUD, inventario y advergames jugables en el navegador.' },
+      fr: { name: 'Jeux Vidéo', desc: 'Interface et graphisme de jeux : HUD, inventaire et advergames jouables dans le navigateur.' }
+    },
+    paint: { frame: 6, x: .5, y: .45, zoom: 1.7, tint: .4, floor: .33, lift: 1.08, rate: 1.3 } },
   { id: 'design-grafico', label: 'Design Gráfico',   icon: 'fa-compass-drafting',
     color: '#B44A17', cv: '../curriculo_design_grafico_a4',
     desc: 'Capas e livros, a restauração dos primeiros livros de Mauricio de Sousa e rótulos de embalagem fechados para a gráfica.',
-    kpi: 'Capas · Restauração · Embalagem' },
+    kpi: 'Capas · Restauração · Embalagem',
+    i18n: {
+      en: { name: 'Graphic Design', desc: 'Covers and books, the restoration of Mauricio de Sousa’s first books, and packaging labels finished for print.' },
+      es: { name: 'Diseño Gráfico', desc: 'Portadas y libros, la restauración de los primeros libros de Mauricio de Sousa y etiquetas de envase listas para imprenta.' },
+      fr: { name: 'Design Graphique', desc: 'Couvertures et livres, la restauration des premiers livres de Mauricio de Sousa et des étiquettes d’emballage prêtes pour l’imprimeur.' }
+    },
+    paint: { frame: 3, x: .4, y: .25, zoom: 1.8, tint: .35, floor: .33, lift: 1.1, rate: .8 } },
   { id: 'audiovisual',    label: 'Áudio Visual',     icon: 'fa-clapperboard',
     color: '#1E2A7A', cv: '../curriculo_audiovisual_a4',
     imdb: 'https://www.imdb.com/name/nm19036887/',
     desc: 'Design gráfico de cena para cinema, TV e streaming: placas, rótulos de época, cartazes, papéis de parede e baralhos que entram em quadro.',
-    kpi: 'Cinema · TV · Streaming' }
+    kpi: 'Cinema · TV · Streaming',
+    i18n: {
+      en: { name: 'Audiovisual', desc: 'Graphic design for film, TV and streaming sets: signs, period labels, posters, wallpapers and card decks that appear on screen.' },
+      es: { name: 'Audiovisual', desc: 'Diseño gráfico de escena para cine, TV y streaming: carteles, etiquetas de época, afiches, papeles tapiz y barajas que salen en cuadro.' },
+      fr: { name: 'Audiovisuel', desc: 'Graphisme de plateau pour le cinéma, la télévision et le streaming : enseignes, étiquettes d’époque, affiches, papiers peints et jeux de cartes qui apparaissent à l’écran.' }
+    },
+    paint: { frame: 8, x: .12, y: .5, zoom: 1.8, tint: .3, floor: .33, lift: 1.25, rate: .6 } }
 ];
 
 window.PORTFOLIO_CASES_ALL = [

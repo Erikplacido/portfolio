@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="shared/frame.css">
-<link rel="stylesheet" href="shared/segment.css?v=5">
+<link rel="stylesheet" href="shared/segment.css?v=7">
 <link rel="preload" href="assets/home-logo-mask.png" as="image" crossorigin>
 <style>
   /* ==========================================================================
@@ -204,6 +204,7 @@
       <span class="home-sr">Erik Plácido — UI/UX & AX Designer e Diretor de Arte</span>
       <span class="home-logo-video" aria-hidden="true">
         <video id="home-video" muted loop playsinline preload="auto" poster="assets/home-video-poster.jpg">
+          <source src="assets/home-video-960.mp4" type="video/mp4" media="(max-width: 900px)">
           <source src="assets/home-video.mp4" type="video/mp4">
         </video>
       </span>
@@ -216,7 +217,8 @@
 
     <button type="button" class="home-scroll-cue" id="home-scroll-cue" aria-label="Rolar para ver todos os cases">
       <video muted loop playsinline preload="auto" poster="assets/home-video-poster.jpg" aria-hidden="true">
-        <source src="assets/home-video.mp4" type="video/mp4">
+        <source src="assets/home-video-960.mp4" type="video/mp4" media="(max-width: 900px)">
+          <source src="assets/home-video.mp4" type="video/mp4">
       </video>
       <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
     </button>
@@ -611,7 +613,7 @@
 <script src="shared/cases.js"></script>
 <script src="shared/i18n.js"></script>
 <script src="shared/frame.js"></script>
-<script src="shared/segment.js?v=4"></script>
+<script src="shared/segment.js?v=6"></script>
 <script>
   /* 5 botões de segmento (PORTFOLIO_GROUPS), abaixo do logo. */
   (function(){
@@ -620,13 +622,8 @@
     if (!row) return;
     var esc = function(t){ return String(t).replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]}) };
 
-    var GROUP_NAMES = {
-      'uxui': { pt: 'UX/UI', en: 'UX/UI', es: 'UX/UI', fr: 'UX/UI' },
-      'tabletop': { pt: 'Tabletop', en: 'Tabletop', es: 'Tabletop', fr: 'Tabletop' },
-      'games': { pt: 'Games Digitais', en: 'Digital Games', es: 'Juegos Digitales', fr: 'Jeux Vidéo' },
-      'design-grafico': { pt: 'Design Gráfico', en: 'Graphic Design', es: 'Diseño Gráfico', fr: 'Design Graphique' },
-      'audiovisual': { pt: 'Áudio Visual', en: 'Audiovisual', es: 'Audiovisual', fr: 'Audiovisuel' }
-    };
+    // Nome por língua: o mesmo das páginas de segmento (PORTFOLIO_GROUPS[n].i18n).
+    var nameOf = function(g, lang){ return (lang !== 'pt' && g.i18n && g.i18n[lang] && g.i18n[lang].name) || g.label };
 
     function renderSegRow(lang){
       lang = lang || (window.PORTFOLIO_I18N && window.PORTFOLIO_I18N.getLang ? window.PORTFOLIO_I18N.getLang() : 'pt');
@@ -634,7 +631,7 @@
       /* Em manutenção (admin): todos os segmentos aparecem, apagados e sem link. */
       if (window.PORTFOLIO_MAINTENANCE) {
         row.innerHTML = groups.map(function(g){
-          var name = (GROUP_NAMES[g.id] && GROUP_NAMES[g.id][lang]) || g.label;
+          var name = nameOf(g, lang);
           return '<span class="home-seg-btn is-off" aria-disabled="true">' +
             '<span class="home-seg-ic" style="--c:'+g.color+'" aria-hidden="true"><i class="fa-solid '+esc(g.icon)+'"></i></span>' +
             '<span class="home-seg-name">'+esc(name)+'</span>' +
@@ -657,10 +654,11 @@
       var filtered = groups.filter(function(g){ return cases.some(function(c){ return c.group===g.id }) });
       row.innerHTML = filtered.map(function(g){
         var n = cases.filter(function(c){ return c.group===g.id }).length;
-        var name = (GROUP_NAMES[g.id] && GROUP_NAMES[g.id][lang]) || g.label;
+        var name = nameOf(g, lang);
         var countText = n + ' ' + (n > 1 ? (lang === 'es' ? 'casos' : (lang === 'fr' ? 'projets' : 'cases')) : (lang === 'es' ? 'caso' : (lang === 'fr' ? 'projet' : 'case')));
         return '<a class="home-seg-btn" href="segmentos/'+g.id+'.html">' +
-          '<span class="home-seg-ic" style="--c:'+g.color+'" aria-hidden="true"><i class="fa-solid '+esc(g.icon)+'"></i></span>' +
+          // view-transition-name: o círculo viaja até o topo da página do segmento (shared/frame.css)
+          '<span class="home-seg-ic" style="--c:'+g.color+';view-transition-name:seg-'+g.id+'" aria-hidden="true"><i class="fa-solid '+esc(g.icon)+'"></i></span>' +
           '<span class="home-seg-name">'+esc(name)+'</span>' +
           '<span class="home-seg-count">'+countText+'</span>' +
         '</a>';
@@ -702,7 +700,10 @@
     var logo = document.getElementById('home-logo');
     if(!video || !btn) return;
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    var userPaused = reduce.matches, visible = true;
+    // Mesma escolha das páginas de segmento: quem pausou aqui encontra a tinta parada lá, e vice-versa.
+    var KEY = 'pf-paint-paused', stored = false;
+    try { stored = localStorage.getItem(KEY) === '1' } catch (e) {}
+    var userPaused = reduce.matches || stored, visible = true;
 
     function render(){
       var paused = video.paused;
@@ -730,9 +731,13 @@
 
     video.addEventListener('play', render);
     video.addEventListener('pause', render);
-    btn.addEventListener('click', function(){ userPaused = !video.paused; sync(); });
+    btn.addEventListener('click', function(){
+      userPaused = !video.paused;
+      try { userPaused ? localStorage.setItem(KEY, '1') : localStorage.removeItem(KEY) } catch (e) {}
+      sync();
+    });
     document.addEventListener('visibilitychange', sync);
-    if(reduce.addEventListener) reduce.addEventListener('change', function(e){ userPaused = e.matches; sync(); });
+    if(reduce.addEventListener) reduce.addEventListener('change', function(e){ userPaused = e.matches || stored; sync(); });
     if('IntersectionObserver' in window && logo){
       new IntersectionObserver(function(entries){ visible = entries[0].isIntersecting; sync(); }).observe(logo);
     }

@@ -32,8 +32,15 @@
       '<div class="seg-cv-menu">' + row('pt-BR', 'Português', 'Ver', base) + row('en', 'English', 'View', base + '_en') + '</div></details>';
   }
 
-  // Layout "índice" (em teste, só em segmentos/uxui.html): topo curto e
-  // alinhado à esquerda + lista editorial de cases, sem rolagem presa.
+  // Layout "tinta" (protótipo em uxui e games): o nome do segmento é uma
+  // janela para o vídeo da home; lista editorial com números em tinta seca.
+  if (g && document.body.getAttribute('data-seg-layout') === 'tinta') {
+    renderPaintLayout();
+    return;
+  }
+
+  // Layout "índice": topo curto e alinhado à esquerda + lista editorial de
+  // cases, sem rolagem presa.
   if (g && document.body.getAttribute('data-seg-layout') === 'index') {
     renderIndexLayout();
     return;
@@ -213,6 +220,275 @@
     }
     render();
     window.addEventListener('portfolio-lang-change', function(e){ render(e.detail ? e.detail.lang : null) });
+  }
+
+  /* ---------- Layout "tinta" ----------
+     O nome do segmento é uma janela para o vídeo da home: texto de verdade,
+     branco sobre preto em "multiply", numa caixa em "screen" sobre o fundo
+     noite. O preto some e a pintura fica só dentro das letras. Cada segmento
+     olha um pedaço do quadro, com a sua cor por cima (PORTFOLIO_GROUPS.paint).
+     - Antes de o vídeo tocar, e sempre que ele não deve tocar (reduced-motion,
+       economia de dados, pausa do visitante), aparece o quadro de partida
+       parado (assets/paint/f0N.webp). O vídeo só ganha src quando o título
+       está na tela, e pausa fora dela e com a aba escondida.
+     - Os números da lista e o nome do próximo segmento usam quadros parados
+       ("tinta seca"): um vídeo só por página.
+     - Texto não se move: o vídeo anda dentro das letras; as letras ficam.
+     - A troca de língua reescreve os textos sem recriar o <video>. */
+  function renderPaintLayout(){
+    var UI = {
+      pt: { back:'Todos os segmentos', project:'projeto', projects:'projetos', of:'conceito', ofs:'conceitos', cv:'Currículo', film:'Filmografia', link:'Ver case completo', concept:'Conceito', next:'Próximo segmento', one:'case', many:'cases' },
+      en: { back:'All segments', project:'project', projects:'projects', of:'concept', ofs:'concepts', cv:'Résumé', film:'Filmography', link:'View full case', concept:'Concept', next:'Next segment', one:'case', many:'cases' },
+      es: { back:'Todos los segmentos', project:'proyecto', projects:'proyectos', of:'concepto', ofs:'conceptos', cv:'Currículum', film:'Filmografía', link:'Ver caso completo', concept:'Concepto', next:'Siguiente segmento', one:'caso', many:'casos' },
+      fr: { back:'Tous les segments', project:'projet', projects:'projets', of:'concept', ofs:'concepts', cv:'CV', film:'Filmographie', link:'Voir le projet', concept:'Concept', next:'Segment suivant', one:'projet', many:'projets' }
+    };
+    var I18N = function(){ return window.PORTFOLIO_I18N || null };
+    var getLang = function(){ var i = I18N(); return i && i.getLang ? i.getLang() : 'pt' };
+    var tr = function(key, fallback){ var i = I18N(); var v = i && i.t ? i.t(key) : key; return v === key ? fallback : v };
+    var pad = function(n){ return String(n).padStart(2,'0') };
+    var hero = document.querySelector('[data-seg-hero]');
+    var track = document.querySelector('[data-seg-track]');
+    var isConcept = function(c){ return (c.tags || []).indexOf('Conceito') > -1 };
+    var groups = window.PORTFOLIO_GROUPS || [];
+    var all = window.PORTFOLIO_CASES || [];
+
+    var paintOf = function(gr){ return gr.paint || {} };
+    var frameOf = function(gr){ return Math.min(8, Math.max(1, Math.round(paintOf(gr).frame || 1))) };
+    var still = function(n, small){ return root + 'assets/paint/f' + pad(n) + (small ? '-sm' : '') + '.webp' };
+    var nameOf = function(gr, lang){ return (lang !== 'pt' && gr.i18n && gr.i18n[lang] && gr.i18n[lang].name) || gr.label };
+    var descOf = function(gr, lang){ return (lang !== 'pt' && gr.i18n && gr.i18n[lang] && gr.i18n[lang].desc) || gr.desc };
+    var rgba = function(hex, a){
+      var h = String(hex).replace('#','');
+      if (h.length === 3) h = h.replace(/./g, '$&$&');
+      var n = parseInt(h, 16);
+      return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')';
+    };
+    var num = function(v, d){ return typeof v === 'number' && isFinite(v) ? v : d };
+    // Tinta seca: um quadro parado com as mesmas camadas do título, de baixo
+    // pra cima: o quadro, a cor do segmento ("color") e o piso de luz
+    // ("luminosity", ver .segv-floor). background-clip:text no CSS.
+    var FLOOR_GRAY = '176,176,176';
+    var dryInk = function(gr, n, small){
+      var p = paintOf(gr), tint = rgba(gr.color, num(p.tint, .35)), floor = 'rgba(' + FLOOR_GRAY + ',' + num(p.floor, .33) + ')';
+      return 'background-image:linear-gradient(' + floor + ',' + floor + '),linear-gradient(' + tint + ',' + tint + '),url(' + still(n, small) + ')' +
+        ';--px:' + num(p.x, .5) + ';--py:' + num(p.y, .5) + ';--zoom:' + Math.max(1.4, num(p.zoom, 1.8)) + ';--lift:' + num(p.lift, 1.1);
+    };
+    // Título em duas linhas quando o nome tem duas palavras ("Games / Digitais").
+    var lines = function(name){ return name.split(/\s+/).map(function(w){ return '<span>' + esc(w) + '</span>' }).join(' ') };
+
+    /* ---- topo ---- */
+    var P = paintOf(g);
+    var startFrame = frameOf(g);
+    hero.className = 'segv-head';
+    hero.innerHTML =
+      '<div class="segv-wrap">' +
+        '<a class="segv-back" href="' + root + 'index.html">' +
+          '<span class="segv-ic" aria-hidden="true" style="view-transition-name:seg-' + esc(g.id) + '"><i class="fa-solid ' + esc(g.icon) + '"></i></span>' +
+          '<span class="segv-back-txt"><span aria-hidden="true">←</span> <span data-t="back"></span></span>' +
+        '</a>' +
+        '<div class="segv-paint" data-tinta="' + esc(g.id) + '" style="--px:' + num(P.x, .5) + ';--py:' + num(P.y, .5) + ';--zoom:' + Math.max(1.4, num(P.zoom, 1.8)) + ';--tint:' + num(P.tint, .35) + ';--floor:' + num(P.floor, .33) + ';--lift:' + num(P.lift, 1.1) + '">' +
+          '<div class="segv-media" aria-hidden="true">' +
+            '<i class="segv-still" style="background-image:url(' + still(startFrame) + ')"></i>' +
+            '<video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1"></video>' +
+          '</div>' +
+          '<i class="segv-tint" aria-hidden="true"></i>' +
+          '<i class="segv-floor" aria-hidden="true"></i>' +
+          '<h1 class="segv-title"></h1>' +
+        '</div>' +
+        '<div class="segv-info">' +
+          '<p class="segv-count"><b></b> <span></span></p>' +
+          '<p class="segv-lede"></p>' +
+          '<div class="segv-side">' +
+            '<dl class="segv-meta"></dl>' +
+            '<button type="button" class="segv-pause" hidden><i class="fa-solid fa-pause" aria-hidden="true"></i> <span></span></button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    var box = hero.querySelector('.segv-paint');
+    var h1 = hero.querySelector('.segv-title');
+    var video = hero.querySelector('video');
+    var pauseBtn = hero.querySelector('.segv-pause');
+
+    function fillHero(lang){
+      var t = UI[lang] || UI.pt;
+      var nConcept = cases.filter(isConcept).length;
+      hero.querySelector('[data-t="back"]').textContent = t.back;
+      h1.innerHTML = lines(nameOf(g, lang));
+      hero.querySelector('.segv-count b').textContent = pad(cases.length);
+      hero.querySelector('.segv-count span').textContent = (cases.length === 1 ? t.project : t.projects) +
+        (nConcept ? ' · ' + nConcept + ' ' + (nConcept > 1 ? t.ofs : t.of) : '');
+      hero.querySelector('.segv-lede').textContent = descOf(g, lang);
+      var cv = g.cv
+        ? '<span class="segv-cv"><a href="' + esc(g.cv) + '.html" lang="pt-BR">Português</a><a class="segv-pdf" href="' + esc(g.cv) + '.pdf" download aria-label="Português, PDF">PDF</a></span>' +
+          '<span class="segv-sep" aria-hidden="true">/</span>' +
+          '<span class="segv-cv"><a href="' + esc(g.cv) + '_en.html" lang="en">English</a><a class="segv-pdf" href="' + esc(g.cv) + '_en.pdf" download aria-label="English, PDF">PDF</a></span>'
+        : '';
+      hero.querySelector('.segv-meta').innerHTML =
+        (cv ? '<div><dt>' + esc(t.cv) + '</dt><dd>' + cv + '</dd></div>' : '') +
+        (g.imdb ? '<div><dt>' + esc(t.film) + '</dt><dd><a href="' + esc(g.imdb) + '" target="_blank" rel="noopener">IMDb <span aria-hidden="true">↗</span></a></dd></div>' : '');
+      fitTitle();
+      paint.render();
+    }
+
+    /* O título ocupa a largura da coluna: mede a linha mais longa em 100px
+       e escala. Teto pela altura da tela, pra lista aparecer logo abaixo. */
+    function fitTitle(){
+      var spans = h1.querySelectorAll('span');
+      if (!spans.length) return;
+      h1.style.setProperty('--fs', '100px');
+      var widest = 0;
+      Array.prototype.forEach.call(spans, function(s){ widest = Math.max(widest, s.getBoundingClientRect().width) });
+      var wrap = box.parentNode, cs = getComputedStyle(wrap);
+      var avail = wrap.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      if (!widest || !avail) return;
+      var byWidth = avail / widest * 100 * .98;
+      var byHeight = Math.max(56, innerHeight * .42 / (spans.length * .9 + .33));
+      h1.style.setProperty('--fs', Math.floor(Math.min(byWidth, byHeight, 320)) + 'px');
+    }
+
+    /* ---- vídeo dentro do título ---- */
+    var paint = (function(){
+      var KEY = 'pf-paint-paused';
+      var reduce = matchMedia('(prefers-reduced-motion: reduce)');
+      var lessData = matchMedia('(prefers-reduced-data: reduce)');
+      var conn = navigator.connection || {};
+      var saveData = !!conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '') || lessData.matches;
+      var stored = false;
+      try { stored = localStorage.getItem(KEY) === '1' } catch (e) {}
+      var want = stored ? 'paused' : null;   // 'paused' | 'playing' | 'blocked' | null (automático)
+      var visible = false, loaded = false, failed = false;
+
+      // Intenção: tocar (automático ou pedido) ou ficar parado. A tela e a aba
+      // só decidem se toca agora; o botão mostra a intenção.
+      function intent(){ return !failed && (want === 'playing' || (want === null && !reduce.matches && !saveData)) }
+      function shouldPlay(){ return intent() && visible && !document.hidden }
+      function load(){
+        if (loaded) return;
+        loaded = true;
+        var rate = Math.min(2, Math.max(.25, num(P.rate, 1)));
+        video.defaultPlaybackRate = rate;
+        video.playbackRate = rate;
+        video.addEventListener('loadedmetadata', function(){
+          if (video.duration) video.currentTime = video.duration * (startFrame - 1) / 8;
+        }, { once:true });
+        video.src = root + (matchMedia('(max-width: 900px)').matches ? 'assets/home-video-960.mp4' : 'assets/home-video.mp4');
+      }
+      function sync(){
+        if (shouldPlay()) {
+          load();
+          var p = video.play();
+          // Recusado (ex.: iOS em pouca energia): fica o quadro parado e o botão
+          // oferece tocar; o clique é um gesto do visitante e costuma passar.
+          if (p && p.catch) p.catch(function(){ if (want === null) want = 'blocked'; render() });
+        } else if (!video.paused) {
+          video.pause();
+        }
+        render();
+      }
+      function render(){
+        if (!pauseBtn) return;
+        // Sem vídeo possível (erro), o botão some. Parado por escolha ou por
+        // reduced-motion/economia de dados, ele oferece tocar.
+        pauseBtn.hidden = failed;
+        var on = intent();
+        pauseBtn.querySelector('i').className = 'fa-solid ' + (on ? 'fa-pause' : 'fa-play');
+        pauseBtn.querySelector('span').textContent = on ? tr('home.video.pause', 'Pausar vídeo') : tr('home.video.play', 'Reproduzir vídeo');
+      }
+
+      video.addEventListener('playing', function(){ box.classList.add('is-live'); render() });
+      video.addEventListener('pause', render);
+      video.addEventListener('error', function(){ failed = true; box.classList.remove('is-live'); render() });
+      pauseBtn.addEventListener('click', function(){
+        if (intent()) {
+          want = 'paused';
+          try { localStorage.setItem(KEY, '1') } catch (e) {}
+        } else {
+          want = 'playing';
+          try { localStorage.removeItem(KEY) } catch (e) {}
+        }
+        sync();
+      });
+      document.addEventListener('visibilitychange', sync);
+      if (reduce.addEventListener) reduce.addEventListener('change', sync);
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function(entries){
+          visible = entries[entries.length - 1].isIntersecting;
+          sync();
+        }).observe(box);
+      } else {
+        visible = true;
+      }
+      return { sync: sync, render: render };
+    })();
+
+    /* ---- lista ---- */
+    function renderList(lang){
+      var t = UI[lang] || UI.pt;
+      var items = cases.map(function(c, i){
+        var title = c.displayTitle || c.title;
+        var blurb = c.displayBlurb || c.blurb;
+        var tags = (c.displayTags || c.tags || []).filter(function(x, k){ return (c.tags || [])[k] !== 'Conceito' }).slice(0,3);
+        var mob = c.coverMobile ? '<source media="(max-width: 700px)" srcset="' + root + esc(c.coverMobile) + '">' : '';
+        var n = (startFrame + i) % 8 + 1;   // cada número com um quadro diferente, a partir do seguinte ao do título
+        var pos = c.coverPos ? ' style="object-position:' + esc(c.coverPos) + '"' : '';
+        return '<li class="segv-item' + (i === 0 ? ' is-lead' : '') + '">' +
+          '<a class="segv-case" href="' + root + c.slug + '/index.html">' +
+            '<span class="segv-num" aria-hidden="true" style="' + dryInk(g, n, true) + '">' + pad(i + 1) + '</span>' +
+            '<div class="segv-text">' +
+              '<h2 class="segv-case-title">' + esc(title) + '</h2>' +
+              '<p class="segv-tags">' + (isConcept(c) ? '<b>' + esc(t.concept) + '</b>' : '') + '<i>' + tags.map(esc).join(', ') + '</i></p>' +
+              '<p class="segv-blurb">' + esc(blurb) + '</p>' +
+              '<span class="segv-link">' + esc(t.link) + ' <span aria-hidden="true">→</span></span>' +
+            '</div>' +
+            '<picture class="segv-pic">' + mob +
+              '<img src="' + root + esc(c.cover) + '" alt=""' + pos + (i === 0 ? ' fetchpriority="high"' : ' loading="' + (i < 2 ? 'eager' : 'lazy') + '"') + ' decoding="async">' +
+            '</picture>' +
+          '</a></li>';
+      }).join('');
+
+      // Fim da página: o próximo segmento (ordem da home), sem beco sem saída.
+      var pub = groups.filter(function(x){ return all.some(function(c){ return c.group === x.id }) });
+      var at = pub.indexOf(g);
+      var next = pub.length > 1 && at > -1 ? pub[(at + 1) % pub.length] : null;
+      var nextHtml = '';
+      if (next) {
+        var nn = all.filter(function(c){ return c.group === next.id }).length;
+        nextHtml =
+          '<nav class="segv-next segv-wrap" aria-label="' + esc(t.next) + '">' +
+            '<a class="segv-next-link" href="' + root + 'segmentos/' + next.id + '.html" style="--seg-color:' + esc(next.color) + '">' +
+              '<span class="segv-next-label">' + esc(t.next) + '</span>' +
+              '<span class="segv-next-row">' +
+                '<span class="segv-ic" aria-hidden="true" style="view-transition-name:seg-' + esc(next.id) + '"><i class="fa-solid ' + esc(next.icon) + '"></i></span>' +
+                '<span class="segv-next-name" data-tinta="' + esc(next.id) + '" style="' + dryInk(next, frameOf(next), false) + '">' + esc(nameOf(next, lang)) + '</span>' +
+              '</span>' +
+              '<span class="segv-next-count">' + nn + ' ' + (nn === 1 ? t.one : t.many) + ' <span aria-hidden="true">→</span></span>' +
+            '</a>' +
+            '<a class="segv-all" href="' + root + 'index.html">' + esc(t.back) + '</a>' +
+          '</nav>';
+      }
+
+      track.className = 'segv-list';
+      track.innerHTML = '<div class="segv-wrap"><ol class="segv-cases">' + items + '</ol></div>' + nextHtml;
+    }
+
+    function renderAll(lang){
+      lang = lang || getLang();
+      fillHero(lang);
+      renderList(lang);
+    }
+    renderAll();
+    window.addEventListener('portfolio-lang-change', function(e){ renderAll(e.detail ? e.detail.lang : null) });
+
+    var raf = 0, lastW = 0;
+    var refit = function(){ cancelAnimationFrame(raf); raf = requestAnimationFrame(fitTitle) };
+    // Só a largura importa (a altura muda quando o próprio título se ajusta).
+    if ('ResizeObserver' in window) new ResizeObserver(function(entries){
+      var w = Math.round(entries[0].contentRect.width);
+      if (w !== lastW) { lastW = w; refit() }
+    }).observe(hero);
+    addEventListener('resize', refit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
   }
 
   // Parallax: o fundo de cada case se desloca mais devagar que o scroll.

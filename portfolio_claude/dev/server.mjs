@@ -53,18 +53,32 @@ async function runApi(req, res, pathname){
 
 function notFound(res){ res.writeHead(404, { 'Content-Type': 'text/plain' }); res.end('404') }
 
-function serveStatic(res, pathname){
+function serveStatic(req, res, pathname){
   var file = path.join(ROOT, pathname);
   if (!file.startsWith(ROOT)) return notFound(res);
   if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
   if (!fs.existsSync(file) || path.basename(file).startsWith('.env')) return notFound(res);
-  res.writeHead(200, { 'Content-Type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
+  var size = fs.statSync(file).size;
+  var head = { 'Content-Type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-cache', 'Accept-Ranges': 'bytes' };
+  // Range (um intervalo só), como a Vercel: sem isso o <video> não deixa pular no tempo.
+  var m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+  if (m && (m[1] || m[2])) {
+    var start = m[1] ? Number(m[1]) : Math.max(0, size - Number(m[2]));
+    var end = m[1] && m[2] ? Math.min(Number(m[2]), size - 1) : size - 1;
+    if (start > end || start >= size) { res.writeHead(416, { 'Content-Range': 'bytes */' + size }); return res.end() }
+    head['Content-Range'] = 'bytes ' + start + '-' + end + '/' + size;
+    head['Content-Length'] = end - start + 1;
+    res.writeHead(206, head);
+    return fs.createReadStream(file, { start: start, end: end }).pipe(res);
+  }
+  head['Content-Length'] = size;
+  res.writeHead(200, head);
   fs.createReadStream(file).pipe(res);
 }
 
 http.createServer(function(req, res){
   var pathname = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-  var p = pathname.startsWith('/api/') ? runApi(req, res, pathname) : Promise.resolve(serveStatic(res, pathname));
+  var p = pathname.startsWith('/api/') ? runApi(req, res, pathname) : Promise.resolve(serveStatic(req, res, pathname));
   p.catch(function(e){ console.error(e); if (!res.headersSent) res.writeHead(500); res.end() });
 }).listen(PORT, '127.0.0.1', function(){
   console.log('portfólio em http://127.0.0.1:' + PORT + (process.env.CHAT_MOCK === '1' ? '  (chat em modo de teste)' : ''));
