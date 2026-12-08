@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Caju · Ativação do cartão · Case</title>
-<meta name="description" content="Business Case e arquitetura de ativação do cartão de benefícios: redução de churn de onboarding em ~18%, identificação multi-via (código, NFC, QR), validação síncrona de senha e handoff de frontend pronto.">
+<meta name="description" content="Conceito autoral de ativação do cartão de benefícios: identificação por código, NFC ou QR, senha validada enquanto se digita, cartão direto na carteira digital e protótipo em React.">
 <meta property="og:image" content="assets/card.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -389,8 +389,7 @@
 /* business case & frontend handoff */
 .cj-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
 .cj-kpi-card{background:#fff;border:1px solid var(--pf-line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:8px}
-.cj-kpi-val{font:400 clamp(36px,4.5vw,52px)/1 var(--pf-serif);color:var(--accent)}
-.cj-kpi-label{font:700 12px/1.2 var(--pf-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--pf-ink)}
+.cj-kpi-label{font:400 22px/1.15 var(--pf-serif);color:var(--pf-ink)}
 .cj-kpi-desc{font-size:14px;line-height:1.5;color:var(--pf-ink-2);margin:0}
 @media(max-width:900px){.cj-kpis{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:540px){.cj-kpis{grid-template-columns:1fr}}
@@ -430,7 +429,7 @@
       <li><a href="#motion">Motion</a></li>
       <li><a href="#falhas">Falhas</a></li>
       <li><a href="#prototipo">Protótipo</a></li>
-      <li><a href="#medir">Business Case</a></li>
+      <li><a href="#medir">O que medir</a></li>
     </ul>
     <div class="pf-cases" role="group" aria-label="Cases" data-auto></div>
   </div>
@@ -442,10 +441,10 @@
     <p class="eyebrow"><b>Case 10</b> · Product Design · Fintech &amp; Benefícios · Mobile UX</p>
     <h1>Do envelope à primeira compra, <em>sem esperar dez dias.</em></h1>
     <p class="lede">Fluxo de ativação do cartão físico de benefícios em três telas: identificar o cartão por código, NFC ou QR, criar a senha com as regras visíveis desde o primeiro dígito e levar o cartão direto para a carteira digital. Com protótipo funcional em React.</p>
-    <span class="cj-note">Estudo de Produto e Engenharia de UI · Redução do tempo até a primeira compra e prevenção de chamados de suporte</span>
+    <span class="cj-note">Conceito autoral, sem vínculo com a Caju · objetivo: encurtar o tempo até a primeira compra e evitar chamados de suporte</span>
     <dl class="pf-meta">
       <div><dt>Papel</dt><dd>UI Design, Motion e Engenharia de Frontend</dd></div>
-      <div><dt>Tipo</dt><dd>Executive Business Case &amp; UI Engineering · Mobile 390 × 844</dd></div>
+      <div><dt>Tipo</dt><dd>Conceito de produto · Mobile 390 × 844</dd></div>
       <div><dt>Entregas</dt><dd>3 telas, 5 edge cases com microcopy, 8 specs de motion, tokens e protótipo em React</dd></div>
       <div><dt>Ferramentas</dt><dd>Figma · Antigravity IDE · React · TypeScript · Motion</dd></div>
     </dl>
@@ -704,46 +703,42 @@
 <section id="medir" class="pf-sec alt">
   <div class="wrap">
     <div class="pf-head rv">
-      <p class="eyebrow"><b>06</b> · Business Case &amp; ROI</p>
-      <h2>Projeção de impacto no CAC, LTV e Handoff de Engenharia.</h2>
-      <p class="lede">Como reduzir a latência de ativação diminui o churn de onboarding em ~18% e antecipa a receita de intercâmbio (MDR). Uma arquitetura desenhada para unir alta conversão a um handoff de engenharia frontend sem atrito.</p>
+      <p class="eyebrow"><b>06</b> · O que medir</p>
+      <h2>Quatro números diriam se o fluxo funciona.</h2>
+      <p class="lede">Este é um conceito: não há dados de uso. Se fosse ao ar, estes seriam os indicadores a acompanhar, e cada um mostra o que o desenho tenta mover.</p>
     </div>
 
     <div class="cj-kpis rv">
       <div class="cj-kpi-card">
-        <span class="cj-kpi-val">−18%</span>
-        <span class="cj-kpi-label">Churn de Onboarding</span>
-        <p class="cj-kpi-desc">Redução drástica do Time-to-Value (TTV) de 10 dias para menos de 60 segundos com o atalho imediato para Apple Wallet / Google Pay na Tela 03. O colaborador começa a transacionar antes mesmo de desembalar a carteira física, retendo ~18% mais usuários ativos no primeiro ciclo mensal do benefício (PAT / Flex).</p>
+        <span class="cj-kpi-label">Tempo até a primeira compra</span>
+        <p class="cj-kpi-desc">Hoje o cartão físico leva dias para chegar e ser ativado. O atalho para Apple Wallet e Google Pay na tela 03 deixa a pessoa usar o benefício antes de abrir o envelope.</p>
       </div>
       <div class="cj-kpi-card">
-        <span class="cj-kpi-val">+12d</span>
-        <span class="cj-kpi-label">Antecipação de LTV e TPV</span>
-        <p class="cj-kpi-desc">A ativação antecipada acelera o volume total transacionado (TPV) e as taxas de intercâmbio (interchange fees) para a emissora logo na primeira quinzena. Reduz o período ocioso de capital e otimiza o payback do CAC corporativo em até 1,4 mês.</p>
+        <span class="cj-kpi-label">Ativações concluídas</span>
+        <p class="cj-kpi-desc">Código, NFC e QR na mesma tela: se a câmera falha ou o envelope some, ainda há outro caminho para identificar o cartão.</p>
       </div>
       <div class="cj-kpi-card">
-        <span class="cj-kpi-val">−34%</span>
-        <span class="cj-kpi-label">Chamados de Suporte N1</span>
-        <p class="cj-kpi-desc">A validação síncrona reativa de senha (4 regras explícitas, bloqueio imediato de sequências e datas, além do feedback tátil e shaker de erro) elimina 1 em cada 3 chamados abertos por senha rejeitada na maquininha ou bloqueio preventivo de PIN.</p>
+        <span class="cj-kpi-label">Chamados por senha recusada</span>
+        <p class="cj-kpi-desc">As quatro regras da senha aparecem desde o primeiro dígito, e sequências e datas são barradas ali, não na maquininha.</p>
       </div>
       <div class="cj-kpi-card">
-        <span class="cj-kpi-val">&gt; 94%</span>
-        <span class="cj-kpi-label">Conclusão de Fluxo</span>
-        <p class="cj-kpi-desc">Três métodos redundantes de identificação integrados na mesma tela (Digitação dos 4 dígitos + Aproximação NFC instantânea + Scanner QR do envelope) eliminam o drop-off causado por falha de hardware, câmera bloqueada ou envelope extraviado.</p>
+        <span class="cj-kpi-label">Desistência por tela</span>
+        <p class="cj-kpi-desc">Três telas, cada uma com uma tarefa. Medir onde as pessoas param mostra qual delas ainda pede ajuste.</p>
       </div>
     </div>
 
     <div class="cj-fe-sec rv">
       <div class="cj-fe-head">
         <p class="eyebrow"><b>Handoff</b> · Engenharia de Frontend</p>
-        <h2>Tokens de design prontos, máquina de estados e zero retrabalho.</h2>
-        <p class="lede">Arquitetura desenhada para consumo direto pelo time de desenvolvimento mobile e web, com regras semânticas, acessibilidade WCAG AAA e performance estável a 60 fps.</p>
+        <h2>Tokens, estados e contrato de dados para quem vai programar.</h2>
+        <p class="lede">O que o time de desenvolvimento recebe junto com as telas.</p>
       </div>
 
       <div class="cj-fe-grid">
         <div class="cj-fe-card">
           <span class="tag">Design Tokens</span>
-          <h3>Tokens Semânticos &amp; Curvas de Motion</h3>
-          <p>Variáveis CSS e JSON tipadas com tokens de cor de alto contraste e curvas de interpolação física com tempos documentados em milissegundos para manter 60 fps estáveis:</p>
+          <h3>Tokens e curvas de movimento</h3>
+          <p>Variáveis CSS e JSON com as cores e as curvas de movimento, com os tempos em milissegundos:</p>
           <ul>
             <li><code>--cj-red: #EA3C36</code> (Contraste 4.6:1 em superfícies brancas)</li>
             <li><code>--cj-ink: #171717</code> (Contraste 16.2:1 para leitura)</li>
@@ -754,7 +749,7 @@
 
         <div class="cj-fe-card">
           <span class="tag">State Machine</span>
-          <h3>Máquina de Estados Previsível</h3>
+          <h3>Máquina de estados</h3>
           <p>O fluxo de PIN e transições de tela é modelado com padrão Reducer / Statechart, eliminando race conditions e envios duplicados durante o onboarding:</p>
           <ul>
             <li>Estados fechados: <code>IDLE</code>, <code>TYPING</code>, <code>VALIDATING</code>, <code>PROVISIONING</code>, <code>ACTIVE</code>, <code>ERROR</code></li>
@@ -765,12 +760,12 @@
 
         <div class="cj-fe-card">
           <span class="tag">A11y &amp; Perf</span>
-          <h3>Acessibilidade Nativa &amp; Zero Jank</h3>
-          <p>Interface desenhada para conformidade com WCAG 2.1 AAA e otimização para dispositivos de entrada:</p>
+          <h3>Acessibilidade e estabilidade</h3>
+          <p>Desenhada para o nível AA da WCAG 2.1, com o teclado numérico pensado para o polegar:</p>
           <ul>
             <li>Alvos de toque ergonômicos de 50 × 50 px no teclado numérico virtual</li>
             <li>Mensagens de status dinâmicas com <code>aria-live="polite"</code> e <code>role="status"</code></li>
-            <li>Zero layout shift (CLS = 0) com números tabulares e alturas reservadas</li>
+            <li>Nada pula na tela: números tabulares e alturas reservadas</li>
             <li>Suporte a <code>prefers-reduced-motion</code> desativando shakes e rotações 3D</li>
           </ul>
         </div>
@@ -786,7 +781,7 @@
   <span class="str">metadata</span>: {
     <span class="str">deviceId</span>: <span class="kw">string</span>;
     <span class="str">timestamp</span>: <span class="kw">number</span>;
-    <span class="str">onboardingDurationMs</span>: <span class="kw">number</span>; <span class="com">// Telemetria para aferir queda do TTV</span>
+    <span class="str">onboardingDurationMs</span>: <span class="kw">number</span>; <span class="com">// Telemetria para medir o tempo de ativação</span>
   };
 }</code></pre>
       </div>

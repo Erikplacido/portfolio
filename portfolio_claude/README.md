@@ -44,7 +44,9 @@ Rode o comando **dentro desta pasta** e abra http://localhost:8000.
 
 ## Página inicial
 
-A home (`index.html`) é só a landing: um cabeçalho fino (logo EP, idioma, botão "Ver currículo", contato) e, ocupando o resto da tela (100% da largura, altura restante do viewport), uma faixa dividida nos 5 segmentos de `PORTFOLIO_GROUPS` — um bloco por segmento, com a capa do primeiro case do grupo como fundo, ícone, nome e contagem de cases. Em telas largas os blocos ficam lado a lado (coluna que cresce no hover); abaixo de 820px empilham em faixas horizontais. Tudo é montado por `shared/frame.js` a partir de `shared/cases.js` — não edite a lista de segmentos à mão em `index.html`.
+A home (`index.html`) é só a landing: um cabeçalho fino (nome, idioma, botão "Ver currículo", contato), o logo ERIK com o vídeo vazando pela máscara e, abaixo dele, um índice tipográfico dos 5 segmentos de `PORTFOLIO_GROUPS`: o nome em Fraunces e o número de cases ao lado, sem ícone; a cor do segmento só aparece no sublinhado do hover. A seta redonda leva à sequência de capas em tela cheia com todos os cases. Tudo é montado a partir de `shared/cases.js` — não edite a lista de segmentos à mão em `index.html`.
+
+O botão "Ver currículo" abre o currículo num modal: uma folha sóbria na tipografia da moldura (títulos em Fraunces, texto em Inter, links sublinhados), sem ícones, chips nem cartões coloridos.
 
 Clicar num segmento abre a página dele em `segmentos/<id>.html`. Não há mais uma galeria geral de cases na home: cada segmento é a porta de entrada para os cases daquele assunto.
 
@@ -238,7 +240,7 @@ Os dois cases existentes servem de referência (`blue-services`: demo de reserva
 | `.pf-stage` | palco arredondado onde vive a linguagem do case |
 | `.pf-card` (+ `.tag`), `.pill`, `.pill.y`, `.tag-row`, `.callout` | blocos de conteúdo |
 | `figure` + `figcaption` | imagem com legenda |
-| `.rv` | revela ao rolar (o script do case adiciona `.in`) |
+| `.rv` | marca blocos que o script do case observa ao rolar (adiciona `.in`); a moldura não esconde nem move nada com ela, então texto e imagens já aparecem prontos |
 | `.pf-footer`, `.pf-fgrid`, `.pf-next[data-auto]`, `.pf-btn`, `.pf-base`, `[data-year]` | rodapé |
 | `.pf-works[data-cases-grid]`, `.pf-work` | grade de cases (fora da home atual; a versão em grade está em `tralha/index_grade.html`) |
 

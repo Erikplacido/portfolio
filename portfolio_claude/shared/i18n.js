@@ -72,144 +72,11 @@
     },
     'nav.lets_talk_desc': {
       pt: 'Disponível para posições sênior, liderança de design e projetos selecionados.',
-      en: 'Available for senior roles, design leadership, and select high-impact projects.',
+      en: 'Available for senior roles, design leadership and selected projects.',
       es: 'Disponible para posiciones senior, liderazgo de diseño y proyectos seleccionados.',
-      fr: 'Disponible pour des postes seniors, lead design et projets stratégiques.'
+      fr: 'Disponible pour des postes seniors, du lead design et des projets choisis.'
     },
 
-    // Fast-Track Career Paths (Home)
-    'home.tracks.eyebrow': {
-      pt: 'Trilhas de Carreira & Especialização',
-      en: 'Curated Career Tracks & Specializations',
-      es: 'Rutas de Especialización Profesional',
-      fr: 'Parcours d’Expertise & Spécialisation'
-    },
-    'home.tracks.heading': {
-      pt: 'O paradoxo do generalista resolvido: escolha seu foco',
-      en: 'The generalist paradox resolved: select your focus',
-      es: 'El dilema del generalista resuelto: elija su enfoque',
-      fr: 'Le paradoxe du généraliste résolu : choisissez votre profil'
-    },
-    'home.tracks.desc': {
-      pt: 'Filtre os cases pelo perfil da sua vaga ou explore os currículos direcionados com métricas e entregas específicas:',
-      en: 'Filter cases by your hiring focus or explore tailored resumes directly:',
-      es: 'Filtre los casos según su perfil de contratación o explore currículums dedicados:',
-      fr: 'Filtrez les projets selon vos besoins de recrutement ou consultez les CV dédiés :'
-    },
-    'home.tracks.product.title': {
-      pt: 'Product Design & Fintechs',
-      en: 'Product Design & Fintechs',
-      es: 'Product Design & Fintechs',
-      fr: 'Product Design & Fintech'
-    },
-    'home.tracks.product.desc': {
-      pt: 'Sistemas escaláveis, onboarding, design systems, handoff e impacto direto em CAC/LTV.',
-      en: 'Scalable web/mobile systems, onboarding UX, design systems, dev handoff, and CAC/LTV impact.',
-      es: 'Sistemas escalables, UX de onboarding, design systems, handoff e impacto medible en CAC/LTV.',
-      fr: 'Systèmes évolutifs, UX d’onboarding, design systems, handoff et impact mesurable sur CAC/LTV.'
-    },
-    'home.tracks.product.kpi': {
-      pt: 'Redução de churn em ~18% · Design Tokens · Hand-off de código',
-      en: '~18% churn reduction · Design Tokens · Clean code hand-off',
-      es: 'Reducción de churn en ~18% · Design Tokens · Hand-off de código',
-      fr: 'Réduction du churn de ~18% · Design Tokens · Handoff de code'
-    },
-    'home.tracks.games.title': {
-      pt: 'Game UI & Creative Tech',
-      en: 'Game UI & Creative Tech',
-      es: 'Game UI & Creative Tech',
-      fr: 'Game UI & Creative Tech'
-    },
-    'home.tracks.games.desc': {
-      pt: 'HUDs contextuais, interfaces diegéticas, 3D WebGL em tempo real, Godot 4 e árvores de talentos.',
-      en: 'Contextual HUDs, diegetic interfaces, real-time 3D WebGL, Godot 4 scenes, and complex skill trees.',
-      es: 'HUDs contextuales, interfaces diegéticas, 3D WebGL en tiempo real, Godot 4 y árboles de habilidades.',
-      fr: 'HUDs contextuels, interfaces diégétiques, 3D WebGL temps réel, Godot 4 et arbres de compétences.'
-    },
-    'home.tracks.games.kpi': {
-      pt: '60 FPS estáveis · Web Audio API · Compensação de latência',
-      en: 'Stable 60 FPS · Web Audio API · Latency compensation',
-      es: '60 FPS estables · Web Audio API · Compensación de latencia',
-      fr: '60 FPS constants · Web Audio API · Compensation de latence'
-    },
-    'home.tracks.tabletop.title': {
-      pt: 'Tabletop & Board Games',
-      en: 'Tabletop & Board Games',
-      es: 'Tabletop & Juegos de Mesa',
-      fr: 'Jeux de Société & Tabletop'
-    },
-    'home.tracks.tabletop.desc': {
-      pt: 'Ergonomia física de mesa, consoles dual-layer cortados a laser, card games e iconografia.',
-      en: 'Physical tabletop ergonomics, laser-cut dual-layer dashboards, card games, and clear iconography.',
-      es: 'Ergonomía física de mesa, tableros dual-layer de corte láser, juegos de cartas e iconografía.',
-      fr: 'Ergonomie physique de table, plateaux double couche découpés au laser et iconographie.'
-    },
-    'home.tracks.tabletop.kpi': {
-      pt: 'Dual-Layer rígido 3mm · Splay de 18mm · Regras universais',
-      en: 'Rigid 3mm Dual-Layer · 18mm Splay · Language-independent rules',
-      es: 'Dual-Layer rígido 3mm · Splay de 18mm · Reglas universales',
-      fr: 'Double couche 3mm rigide · Splay 18mm · Règles universelles'
-    },
-    'home.tracks.art.title': {
-      pt: 'Direção de Arte & Editorial',
-      en: 'Art Direction & Editorial',
-      es: 'Dirección de Arte & Editorial',
-      fr: 'Direction Artistique & Éditorial'
-    },
-    'home.tracks.art.desc': {
-      pt: 'Design editorial, grid suíço, restauro histórico com Wacom, cinema e embalagens industriais.',
-      en: 'Swiss-grid typography, archival Wacom comic restoration, feature film props, and packaging.',
-      es: 'Retícula suiza, restauración histórica en Wacom, atrezzo de cine y empaques industriales.',
-      fr: 'Grille suisse, restauration graphique patrimoniale sur Wacom, accessoires de cinéma et packaging.'
-    },
-    'home.tracks.art.kpi': {
-      pt: 'Grid suíço de 6 colunas · Restauração Wacom · Calibração industrial',
-      en: '6-column Swiss grid · Wacom restoration · Industrial color calibration',
-      es: 'Retícula suiza de 6 columnas · Restauración en Wacom · Calibración industrial',
-      fr: 'Grille suisse à 6 colonnes · Restauration Wacom · Étalonnage industriel'
-    },
-    'home.tracks.filter_cases': {
-      pt: 'Filtrar Cases',
-      en: 'Filter Cases',
-      es: 'Filtrar Casos',
-      fr: 'Filtrer Projets'
-    },
-    'home.tracks.cases_count': {
-      pt: 'cases',
-      en: 'cases',
-      es: 'casos',
-      fr: 'projets'
-    },
-    'home.tracks.cv_product': {
-      pt: 'Currículo Product Design ↗',
-      en: 'Product Design Resume ↗',
-      es: 'Currículum Product Design ↗',
-      fr: 'CV Product Design ↗'
-    },
-    'home.tracks.cv_games': {
-      pt: 'Currículo Game UI ↗',
-      en: 'Game UI Resume ↗',
-      es: 'Currículum Game UI ↗',
-      fr: 'CV Game UI ↗'
-    },
-    'home.tracks.hub_tabletop': {
-      pt: 'Hub Especializado Tabletop ↗',
-      en: 'Tabletop Specialized Hub ↗',
-      es: 'Hub Especializado Tabletop ↗',
-      fr: 'Hub Dédié Jeux de Société ↗'
-    },
-    'home.tracks.cv_art': {
-      pt: 'Currículo Direção de Arte ↗',
-      en: 'Art Direction Resume ↗',
-      es: 'Currículum Dirección de Arte ↗',
-      fr: 'CV Direction Artistique ↗'
-    },
-    'home.tracks.reset': {
-      pt: 'Exibir todos os 17 cases',
-      en: 'Show all 17 cases',
-      es: 'Mostrar todos los 17 casos',
-      fr: 'Afficher les 17 projets'
-    },
     'home.all_cases_title': {
       pt: 'Todos os cases',
       en: 'All cases',
@@ -264,52 +131,52 @@
       fr: 'Plein écran'
     },
     'cv.tabletop_hub': {
-      pt: 'Vitrine Tabletop UI/UX',
-      en: 'Tabletop UI/UX Showcase',
-      es: 'Vitrina Tabletop UI/UX',
-      fr: 'Vitrine Tabletop UI/UX'
+      pt: 'Vitrine tabletop',
+      en: 'Tabletop showcase',
+      es: 'Vitrina tabletop',
+      fr: 'Vitrine tabletop'
     },
     'cv.track_label': {
-      pt: 'Selecione o foco de atuação (Trilha Profissional):',
-      en: 'Select focus area (Career Track):',
-      es: 'Seleccione enfoque (Ruta Profesional):',
-      fr: 'Sélectionnez votre profil (Parcours) :'
+      pt: 'Filtrar por área',
+      en: 'Filter by area',
+      es: 'Filtrar por área',
+      fr: 'Filtrer par domaine'
     },
     'cv.track_all': {
-      pt: 'Visão Geral Completa',
-      en: 'Complete Overview',
-      es: 'Visión General Completa',
-      fr: 'Vue d’ensemble'
+      pt: 'Tudo',
+      en: 'All',
+      es: 'Todo',
+      fr: 'Tout'
     },
     'cv.track_uiux': {
-      pt: 'UI / UX & AX (Fintech / Mobile)',
-      en: 'UI / UX & AX (Fintech / Mobile)',
-      es: 'UI / UX & AX (Fintech / Mobile)',
-      fr: 'UI / UX & AX (Fintech / Mobile)'
+      pt: 'UI/UX',
+      en: 'UI/UX',
+      es: 'UI/UX',
+      fr: 'UI/UX'
     },
     'cv.track_branding': {
-      pt: 'Direção de Arte & Branding',
-      en: 'Art Direction & Branding',
-      es: 'Dirección de Arte & Branding',
-      fr: 'Direction Artistique & Branding'
+      pt: 'Direção de arte e marca',
+      en: 'Art direction and branding',
+      es: 'Dirección de arte y marca',
+      fr: 'Direction artistique et marque'
     },
     'cv.track_audiovisual': {
-      pt: 'Audiovisual & Cenografia',
-      en: 'Audiovisual & Scenography',
-      es: 'Audiovisual y Escenografía',
-      fr: 'Audiovisuel & Scénographie'
+      pt: 'Cinema e TV',
+      en: 'Film and TV',
+      es: 'Cine y TV',
+      fr: 'Cinéma et TV'
     },
     'cv.track_editorial': {
-      pt: 'Editorial, Embalagens & Games',
-      en: 'Editorial, Packaging & Games',
-      es: 'Editorial, Empaques y Games',
-      fr: 'Édition, Packaging & Jeux'
+      pt: 'Editorial, embalagem e jogos',
+      en: 'Editorial, packaging and games',
+      es: 'Editorial, empaque y juegos',
+      fr: 'Édition, packaging et jeux'
     },
     'cv.exp_heading': {
-      pt: 'Experiência Profissional & Histórico Completo',
-      en: 'Professional Experience & History',
-      es: 'Experiencia Profesional e Historial',
-      fr: 'Expérience Professionnelle & Historique'
+      pt: 'Experiência',
+      en: 'Experience',
+      es: 'Experiencia',
+      fr: 'Expérience'
     },
 
     // Groups on Home
@@ -424,12 +291,12 @@
       }
     },
     'terraforming-mars': {
-      title: { pt: 'Terraforming Mars · Re-Engineered', en: 'Terraforming Mars · Re-Engineered', es: 'Terraforming Mars · Re-Engineered', fr: 'Terraforming Mars · Re-Engineered' },
+      title: { pt: 'Terraforming Mars · Redesenho da mesa', en: 'Terraforming Mars · Table redesign', es: 'Terraforming Mars · Rediseño de la mesa', fr: 'Terraforming Mars · Refonte de la table' },
       tags: {
-        pt: ['Tabletop UX', 'Redesign', 'Dual-Layer Mat'],
-        en: ['Tabletop UX', 'Redesign', 'Dual-layer mat'],
-        es: ['Tabletop UX', 'Rediseño', 'Tablero dual-layer'],
-        fr: ['UX Tabletop', 'Refonte', 'Plateau double couche']
+        pt: ['Conceito', 'Tabletop', 'Redesign'],
+        en: ['Concept', 'Tabletop', 'Redesign'],
+        es: ['Concepto', 'Tabletop', 'Rediseño'],
+        fr: ['Concept', 'Tabletop', 'Refonte']
       },
       blurb: {
         pt: 'Arquitetura de informação e ergonomia para o clássico: dashboard dual-layer, card splaying e iconografia.',
@@ -591,25 +458,25 @@
     'caju-cartao': {
       title: { pt: 'Caju · Ativação do cartão', en: 'Caju · Card Activation', es: 'Caju · Activación de tarjeta', fr: 'Caju · Activation de carte' },
       tags: {
-        pt: ['Business Case', 'UI mobile', 'Motion'],
-        en: ['Business case', 'Mobile UI', 'Micro-interactions'],
-        es: ['Business case', 'UI móvil', 'Micro-interacciones'],
-        fr: ['Business case', 'UI mobile', 'Micro-interactions']
+        pt: ['Conceito', 'UI mobile', 'Motion'],
+        en: ['Concept', 'Mobile UI', 'Motion'],
+        es: ['Concepto', 'UI móvil', 'Motion'],
+        fr: ['Concept', 'UI mobile', 'Motion']
       },
       blurb: {
-        pt: 'Do envelope à carteira digital: código, NFC ou QR, senha validada em tempo real e cinco edge cases.',
-        en: 'From envelope to digital wallet: code, NFC, or QR, real-time PIN validation, and five handled edge cases.',
-        es: 'Del sobre a la billetera digital: código, NFC o QR, validación de PIN en tiempo real y cinco edge cases.',
-        fr: 'De l’enveloppe au portefeuille numérique : code, NFC ou QR, validation de code PIN en direct et 5 edge cases.'
+        pt: 'Do envelope à carteira digital: código, NFC ou QR, senha validada em tempo real e cinco casos de erro.',
+        en: 'From envelope to digital wallet: code, NFC, or QR, real-time PIN validation, and five error cases.',
+        es: 'Del sobre a la billetera digital: código, NFC o QR, validación de PIN en tiempo real y cinco casos de error.',
+        fr: 'De l’enveloppe au portefeuille numérique : code, NFC ou QR, validation de code PIN en direct et cinq cas d’erreur.'
       }
     },
     'meliuz-fatura': {
       title: { pt: 'Méliuz · Fatura e parcelamento', en: 'Méliuz · Invoicing & Installments', es: 'Méliuz · Factura y cuotas', fr: 'Méliuz · Facturation & Paiement' },
       tags: {
-        pt: ['Fintech UX', 'UI', 'Mobile e desktop'],
-        en: ['Fintech UX', 'UI systems', 'Mobile & desktop'],
-        es: ['Fintech UX', 'Sistemas UI', 'Móvil y escritorio'],
-        fr: ['Fintech UX', 'Systèmes UI', 'Mobile & desktop']
+        pt: ['Conceito', 'UI', 'Mobile e desktop'],
+        en: ['Concept', 'UI', 'Mobile & desktop'],
+        es: ['Concepto', 'UI', 'Móvil y escritorio'],
+        fr: ['Concept', 'UI', 'Mobile & desktop']
       },
       blurb: {
         pt: 'Simulador de parcelamento com juros, IOF e CET à vista, no celular e no desktop.',
@@ -621,16 +488,16 @@
     'conta-simples-ledger': {
       title: { pt: 'Conta Simples · TransactionLedger', en: 'Conta Simples · TransactionLedger', es: 'Conta Simples · TransactionLedger', fr: 'Conta Simples · TransactionLedger' },
       tags: {
-        pt: ['Design system', 'Documentação', 'Handoff'],
-        en: ['Design system', 'Component specs', 'Dev handoff'],
-        es: ['Design system', 'Documentación', 'Handoff técnico'],
-        fr: ['Design system', 'Spécifications', 'Handoff technique']
+        pt: ['Conceito', 'Design system', 'Documentação'],
+        en: ['Concept', 'Design system', 'Component specs'],
+        es: ['Concepto', 'Design system', 'Documentación'],
+        fr: ['Concept', 'Design system', 'Spécifications']
       },
       blurb: {
-        pt: 'Uma linha de extrato documentada até o código: anatomia, estados, tokens e handoff com IA.',
-        en: 'A ledger transaction row documented down to code: anatomy, states, design tokens, and AI-assisted dev handoff.',
+        pt: 'Uma linha de extrato documentada até o código: anatomia, estados, tokens e handoff.',
+        en: 'A ledger transaction row documented down to code: anatomy, states, design tokens, and handoff.',
         es: 'Fila de extracto financiero documentada hasta el código: anatomía, micro-estados, tokens y handoff técnico.',
-        fr: 'Ligne d’extrait de compte documentée jusqu’au code : anatomie, états, tokens et handoff assisté par IA.'
+        fr: 'Ligne d’extrait de compte documentée jusqu’au code : anatomie, états, tokens et handoff.'
       }
     },
     'editora-terceiro-nome': {
@@ -642,7 +509,7 @@
         fr: ['Direction artistique', 'UI', 'Développement web']
       },
       blurb: {
-        pt: 'Catálogo de 178 livros tirado do Adobe Muse: direção editorial, busca sem acento e migração auditada, sem inventar dados.',
+        pt: 'Catálogo de 178 livros tirado do Adobe Muse: direção editorial, busca que ignora acentos e nenhum dado inventado.',
         en: 'A 178-book catalog rescued from Adobe Muse: editorial art direction, accent-insensitive search and an audited migration that invents no data.',
         es: 'Catálogo de 178 libros rescatado de Adobe Muse: dirección editorial, búsqueda sin tildes y migración auditada, sin inventar datos.',
         fr: 'Catalogue de 178 livres sorti d’Adobe Muse : direction éditoriale, recherche sans accents et migration auditée, sans inventer de données.'
@@ -679,33 +546,33 @@
       }
     },
     'star-marshal': {
-      title: { pt: 'Star Marshal — A Lei no Espaço', en: 'Star Marshal — Law in Space', es: 'Star Marshal — Ley Espacial', fr: 'Star Marshal — La Loi Spatiale' },
+      title: { pt: 'Star Marshal', en: 'Star Marshal', es: 'Star Marshal', fr: 'Star Marshal' },
       tags: {
-        pt: ['Game UI/UX', 'HUD contextual', 'UI diegética', 'Protótipo 3D jogável'],
-        en: ['Game UI/UX', 'Contextual HUD', 'Diegetic UI', 'Playable 3D prototype'],
-        es: ['Game UI/UX', 'HUD contextual', 'UI diegética', 'Prototipo 3D jugable'],
-        fr: ['Game UI/UX', 'HUD contextuel', 'UI diégétique', 'Prototype 3D jouable']
+        pt: ['Conceito', 'Game UI', 'HUD', 'Protótipo jogável'],
+        en: ['Concept', 'Game UI', 'HUD', 'Playable prototype'],
+        es: ['Concepto', 'Game UI', 'HUD', 'Prototipo jugable'],
+        fr: ['Concept', 'Game UI', 'HUD', 'Prototype jouable']
       },
       blurb: {
-        pt: 'HUD que muda com o contexto, glyphs automáticos PS/Xbox/teclado e roda com bullet time num protótipo 3D jogável.',
-        en: 'A HUD that adapts to context, automatic PS/Xbox/keyboard glyphs and a bullet-time wheel in a playable 3D prototype.',
-        es: 'HUD que cambia con el contexto, glyphs automáticos PS/Xbox/teclado y rueda con bullet time en un prototipo 3D jugable.',
-        fr: 'HUD qui s’adapte au contexte, glyphes PS/Xbox/clavier automatiques et roue en bullet time dans un prototype 3D jouable.'
+        pt: 'HUD que muda com o contexto, ícones de PS, Xbox ou teclado conforme o controle e um protótipo 3D jogável.',
+        en: 'A HUD that changes with context, PS, Xbox or keyboard icons that follow the controller, and a playable 3D prototype.',
+        es: 'HUD que cambia con el contexto, íconos de PS, Xbox o teclado según el mando y un prototipo 3D jugable.',
+        fr: 'Un HUD qui change avec le contexte, des icônes PS, Xbox ou clavier selon la manette et un prototype 3D jouable.'
       }
     },
     'aether-protocol': {
-      title: { pt: 'Star Marshal — A Lei no Espaço', en: 'Star Marshal — Law in Space', es: 'Star Marshal — Ley Espacial', fr: 'Star Marshal — La Loi Spatiale' },
+      title: { pt: 'Star Marshal', en: 'Star Marshal', es: 'Star Marshal', fr: 'Star Marshal' },
       tags: {
-        pt: ['Game UI/UX', 'HUD contextual', 'UI diegética', 'Protótipo 3D jogável'],
-        en: ['Game UI/UX', 'Contextual HUD', 'Diegetic UI', 'Playable 3D prototype'],
-        es: ['Game UI/UX', 'HUD contextual', 'UI diegética', 'Prototipo 3D jugable'],
-        fr: ['Game UI/UX', 'HUD contextuel', 'UI diégétique', 'Prototype 3D jouable']
+        pt: ['Conceito', 'Game UI', 'HUD', 'Protótipo jogável'],
+        en: ['Concept', 'Game UI', 'HUD', 'Playable prototype'],
+        es: ['Concepto', 'Game UI', 'HUD', 'Prototipo jugable'],
+        fr: ['Concept', 'Game UI', 'HUD', 'Prototype jouable']
       },
       blurb: {
-        pt: 'HUD que muda com o contexto, glyphs automáticos PS/Xbox/teclado e roda com bullet time num protótipo 3D jogável.',
-        en: 'A HUD that adapts to context, automatic PS/Xbox/keyboard glyphs and a bullet-time wheel in a playable 3D prototype.',
-        es: 'HUD que cambia con el contexto, glyphs automáticos PS/Xbox/teclado y rueda con bullet time en un prototipo 3D jugable.',
-        fr: 'HUD qui s’adapte au contexte, glyphes PS/Xbox/clavier automatiques et roue en bullet time dans un prototype 3D jouable.'
+        pt: 'HUD que muda com o contexto, ícones de PS, Xbox ou teclado conforme o controle e um protótipo 3D jogável.',
+        en: 'A HUD that changes with context, PS, Xbox or keyboard icons that follow the controller, and a playable 3D prototype.',
+        es: 'HUD que cambia con el contexto, íconos de PS, Xbox o teclado según el mando y un prototipo 3D jugable.',
+        fr: 'Un HUD qui change avec le contexte, des icônes PS, Xbox ou clavier selon la manette et un prototype 3D jouable.'
       }
     },
     'musanga': {
@@ -724,18 +591,18 @@
       }
     },
     'chronos-weave': {
-      title: { pt: 'Chronos Weave · Skill Tree', en: 'Chronos Weave · Skill Tree', es: 'Chronos Weave · Skill Tree', fr: 'Chronos Weave · Skill Tree' },
+      title: { pt: 'Chronos Weave · Árvore de talentos', en: 'Chronos Weave · Skill tree', es: 'Chronos Weave · Árbol de talentos', fr: 'Chronos Weave · Arbre de talents' },
       tags: {
-        pt: ['Game UI/UX', 'Skill Tree', 'Unreal UMG', 'Sony TRC / L10n'],
-        en: ['Game UI/UX', 'Skill tree', 'Unreal Engine UMG', 'Sony TRC / L10n'],
-        es: ['Game UI/UX', 'Árbol de habilidades', 'Unreal UMG', 'Sony TRC / L10n'],
-        fr: ['Game UI/UX', 'Arbre de compétences', 'Unreal UMG', 'Sony TRC / L10n']
+        pt: ['Conceito', 'Game UI', 'Árvore de talentos'],
+        en: ['Concept', 'Game UI', 'Skill tree'],
+        es: ['Concepto', 'Game UI', 'Árbol de talentos'],
+        fr: ['Concept', 'Game UI', 'Arbre de talents']
       },
       blurb: {
-        pt: 'Árvore de talentos em astrolábio celestial, design system com 9-slice e homologação Sony TRC/TCR com L10n +35%.',
-        en: 'Celestial astrolabe skill tree, 9-slice engine design system, and console Sony TRC / Microsoft TCR compliance.',
-        es: 'Árbol de talentos en astrolabio celestial, design system con 9-slice y homologación de consolas Sony TRC / TCR.',
-        fr: 'Arbre de compétences en astrolabe céleste, design system 9-slice et conformité consoles Sony TRC / TCR.'
+        pt: 'Conceito de árvore de talentos em forma de astrolábio, com simulador navegável no navegador.',
+        en: 'A concept skill tree shaped like an astrolabe, with a simulator you can explore in the browser.',
+        es: 'Concepto de árbol de talentos con forma de astrolabio, con un simulador navegable en el navegador.',
+        fr: 'Un concept d’arbre de talents en forme d’astrolabe, avec un simulateur à explorer dans le navigateur.'
       }
     }
   };

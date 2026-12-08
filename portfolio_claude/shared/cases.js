@@ -32,25 +32,25 @@
 window.PORTFOLIO_GROUPS = [
   { id: 'uxui',           label: 'UX/UI',            icon: 'fa-mobile-screen-button',
     color: '#0F766E', cv: '../curriculo_uxui_a4',
-    desc: 'Arquitetura de informação, fluxos de onboarding, Design Systems e redução de atrito transacional em fintechs.',
-    kpi: 'Design Tokens em código · Acessibilidade WCAG · Protótipos funcionais em React' },
+    desc: 'Fluxos de reserva, vistoria, ativação de cartão e pagamento, design systems e protótipos funcionais para web e mobile.',
+    kpi: 'Design systems · Protótipos em React · Web e mobile' },
   { id: 'tabletop',       label: 'Tabletop',         icon: 'fa-meeple',
     color: '#D97706', cv: '../curriculo_tabletop_a4',
-    desc: 'Ergonomia física de mesa, consoles dual-layer cortados a laser, card games e iconografia para leitura rápida.',
-    kpi: 'Dual-Layer rígido 3mm · Splay de 18mm · Regras visuais sem texto' },
+    desc: 'Marca, ilustração, cartas, tabuleiros e manuais de jogos de tabuleiro, com ícones que se leem sem texto.',
+    kpi: 'Marca · Ilustração · Cartas e tabuleiros' },
   { id: 'games',          label: 'Games Digitais',   icon: 'fa-gamepad',
     color: '#E3120B', cv: '../curriculo_games_a4',
-    desc: 'HUDs contextuais, interfaces diegéticas, renderização 3D WebGL em tempo real e conformidade TRC/TCR de console.',
-    kpi: '60 FPS estáveis · Web Audio API · Adaptação para L10n +35%' },
+    desc: 'Interface e arte de jogos: HUD, inventário, árvore de talentos e advergames jogáveis no navegador.',
+    kpi: 'HUD · Pixel art · Protótipos jogáveis' },
   { id: 'design-grafico', label: 'Design Gráfico',   icon: 'fa-compass-drafting',
     color: '#B44A17', cv: '../curriculo_design_grafico_a4',
-    desc: 'Design editorial, grid suíço, restauração histórica no traço digital e embalagens calibradas para impressão industrial.',
-    kpi: 'Grid suíço de 6 colunas · Restauração Wacom · Calibração industrial' },
+    desc: 'Capas e livros, a restauração dos primeiros livros de Mauricio de Sousa e rótulos de embalagem fechados para a gráfica.',
+    kpi: 'Capas · Restauração · Embalagem' },
   { id: 'audiovisual',    label: 'Áudio Visual',     icon: 'fa-clapperboard',
     color: '#1E2A7A', cv: '../curriculo_audiovisual_a4',
     imdb: 'https://www.imdb.com/name/nm19036887/',
-    desc: 'Direção de arte para cinema e TV: cenografia, rótulos de época e peças gráficas de cena que aguentam o close em 4K.',
-    kpi: 'Rótulos e paredes em 4K pro close · Épocas de 1950 e 1980 · Peças que resistem à câmera' }
+    desc: 'Design gráfico de cena para cinema, TV e streaming: placas, rótulos de época, cartazes, papéis de parede e baralhos que entram em quadro.',
+    kpi: 'Cinema · TV · Streaming' }
 ];
 
 window.PORTFOLIO_CASES_ALL = [
@@ -62,7 +62,7 @@ window.PORTFOLIO_CASES_ALL = [
     cover: 'blue-services/assets/home_cleaning_banner-1024x683.webp',
     coverMobile: 'blue-services/assets/capa_mobile.png',
     tags: ['Product design', 'Web e mobile', 'Design system'],
-    blurb: 'Reserva com cálculo de diária ao vivo, rastreio de prestadores por GPS e console operacional para marketplace.'
+    blurb: 'Reserva com preço ao vivo, rastreio em tempo real e operações para um marketplace de limpeza.'
   },
   {
     slug: 'cobra-kai',
@@ -73,7 +73,7 @@ window.PORTFOLIO_CASES_ALL = [
     cover: 'cobra-kai/assets/keyart.jpg',
     coverMobile: 'cobra-kai/assets/capa_mobile.png',
     tags: ['Conceito', 'Game UI', 'Pixel art'],
-    blurb: 'Advergame de luta em pixel art para ativação de estreia: pontuação arcade que desbloqueia brindes por faixas de score.'
+    blurb: 'Um jogo de luta como trailer: arte e UI de um advergame mobile que libera a estreia.'
   },
   {
     slug: 'loony-races',
@@ -83,7 +83,7 @@ window.PORTFOLIO_CASES_ALL = [
     cover: 'loony-races/assets/card.jpg',
     coverMobile: 'loony-races/assets/capa_mobile.png',
     tags: ['Board game', 'Identidade visual', 'Ilustração'],
-    blurb: 'Marca, 10 pilotos de países distintos, cartas com linguagem 100% visual e pista modular montada durante a corrida.'
+    blurb: 'Marca, dez pilotos de dez países, cartas sem texto e uma pista montada durante a corrida.'
   },
   {
     slug: 'saudosa-maloca',
@@ -102,17 +102,17 @@ window.PORTFOLIO_CASES_ALL = [
     color: '#2453B3',                      // mesma cor do --accent da página
     cover: 'forca-br/assets/card.jpg',
     tags: ['Board game', 'Design gráfico'],
-    blurb: 'Cartas, tabuleiro regional, fichas de ameaça e identidade de um board game cooperativo com heróis do folclore e da história do Brasil.'
+    blurb: 'Cartas, tabuleiro, fichas e logos de um jogo cooperativo de heróis que defendem as regiões do Brasil.'
   },
   {
     slug: 'terraforming-mars',
     draft: true,
     group: 'tabletop',
-    title: 'Terraforming Mars · Re-Engineered',
+    title: 'Terraforming Mars · Redesenho da mesa',
     short: 'Terraforming Mars',
     color: '#C84B31',
     cover: 'terraforming-mars/assets/cover.jpg',
-    tags: ['Tabletop UX', 'Redesign', 'Dual-Layer Mat'],
+    tags: ['Conceito', 'Tabletop', 'Redesign'],
     blurb: 'Ergonomia de mesa para o clássico: console dual-layer com travas anti-esbarrão, splay de cartas de 18mm e iconografia de alto contraste.'
   },
   {
@@ -124,7 +124,7 @@ window.PORTFOLIO_CASES_ALL = [
     cover: 'editorial/assets/card.jpg',
     coverMobile: 'editorial/assets/capa_mobile.png',
     tags: ['Design editorial', 'Capas', 'Restauração'],
-    blurb: 'Projetos de capa para a WMF Martins Fontes e restauração minuciosa dos 3 primeiros livros históricos de Mauricio de Sousa.'
+    blurb: 'Capas para a WMF Martins Fontes e os três primeiros livros de Mauricio de Sousa, restaurados num só volume.'
   },
   {
     slug: 'magal-e-os-formigas',
@@ -145,7 +145,7 @@ window.PORTFOLIO_CASES_ALL = [
     cover: 'vistorias-risco/assets/card.jpg',
     coverMobile: 'vistorias-risco/assets/capa_mobile.png',
     tags: ['Product design', 'UI', 'Desenvolvimento'],
-    blurb: 'Sistema de vistoria securitária: coleta fotográfica geolocalizada, laudo técnico estruturado e fluxo web sem fricção para o cliente remoto.'
+    blurb: 'Vistoria de seguros do questionário ao laudo: fotos geolocalizadas, três fases por item e cliente remoto sem conta.'
   },
   {
     slug: 'caju-cartao',
@@ -156,7 +156,7 @@ window.PORTFOLIO_CASES_ALL = [
     cover: 'caju-cartao/assets/card.jpg',
     coverMobile: 'caju-cartao/assets/capa_mobile.png',
     tags: ['Conceito', 'UI mobile', 'Motion'],
-    blurb: 'Do envelope à carteira digital: ativação por NFC, QR ou código manual, validação de regras de senha em tempo real e 5 edge cases.'
+    blurb: 'Do envelope à carteira digital: código, NFC ou QR, senha validada em tempo real e cinco casos de erro.'
   },
   {
     slug: 'meliuz-fatura',
@@ -167,7 +167,7 @@ window.PORTFOLIO_CASES_ALL = [
     cover: 'meliuz-fatura/assets/card.jpg',
     coverMobile: 'meliuz-fatura/assets/capa_mobile.png',
     tags: ['Conceito', 'UI', 'Mobile e desktop'],
-    blurb: 'Simulador de parcelamento de fatura: cálculo instantâneo de juros, IOF e CET sem surpresas, reduzindo a armadilha do crédito rotativo.'
+    blurb: 'Simulador de parcelamento com juros, IOF e CET à vista, no celular e no desktop.'
   },
   {
     slug: 'conta-simples-ledger',
@@ -177,7 +177,7 @@ window.PORTFOLIO_CASES_ALL = [
     color: '#0F766E',                      // mesma cor do --accent da página
     cover: 'conta-simples-ledger/assets/card.jpg',
     tags: ['Conceito', 'Design system', 'Documentação'],
-    blurb: 'Componente de extrato financeiro documentado do token ao código: hierarquia W3C, estados de conciliação e contraste WCAG APCA.'
+    blurb: 'Uma linha de extrato documentada até o código: anatomia, estados, tokens e handoff.'
   },
   {
     slug: 'itaiquara-untaforma',
@@ -187,7 +187,7 @@ window.PORTFOLIO_CASES_ALL = [
     color: '#012169',                      // mesma cor do --accent da página
     cover: 'itaiquara-untaforma/assets/card.jpg',
     tags: ['Embalagem', 'Direção de arte', 'Arte-final'],
-    blurb: 'Lata aerossol para desmoldante culinário: hierarquia visual no terço frontal e calibração milimétrica da sangria na curvatura do tubo.'
+    blurb: 'Rótulo de lata aerossol para um desmoldante novo: a frente num terço da lata, o resto na volta.'
   },
   {
     slug: 'hellfire-overdrive',
@@ -197,38 +197,39 @@ window.PORTFOLIO_CASES_ALL = [
     color: '#8C1D40',                      // mesma cor do --accent da página
     cover: 'hellfire-overdrive/assets/card.jpg',
     tags: ['Game design', 'Web Audio', 'Advergame'],
-    blurb: 'Advergame de ritmo musical em pixel art para ativações de evento: compensação de latência na Web Audio API e liberação de brindes no estande.'
+    blurb: 'Advergame de ritmo de guitarra em pixel art para ativação na CCXP: rank A ou S libera brinde no estande.'
   },
   {
     slug: 'star-marshal',
     group: 'games',
-    title: 'Star Marshal — A Lei não termina na última estrela',
+    title: 'Star Marshal',
     short: 'Star Marshal',
     color: '#E63926',
     cover: 'star-marshal/assets/card.jpg',
-    tags: ['Game UI/UX', 'HUD contextual', 'UI diegética', 'Protótipo 3D jogável'],
-    blurb: 'HUD contextual para combate espacial: alternância instantânea de glifos de controle (PlayStation/Xbox/PC) e protótipo 3D jogável.'
+    tags: ['Conceito', 'Game UI', 'HUD', 'Protótipo jogável'],
+    blurb: 'HUD que muda com o contexto, ícones de PS, Xbox ou teclado conforme o controle e um protótipo 3D jogável.'
   },
   {
     slug: 'musanga',
     group: 'games',
     title: 'Musanga · Inventário & Loot',
-    short: 'Musanga · Inventário',
+    short: 'Musanga',
     color: '#905D31',                      // mesma cor do --accent da página
     cover: 'musanga/assets/card.jpg',
     tags: ['Game UI/UX', 'Inventário', 'Tooltip comparativo', 'Acessibilidade'],
-    blurb: 'Inventário para RPG de ação: comparação direta de atributos no tooltip, grade com drag-and-drop e codificação de raridade acessível para daltônicos.'
+    blurb: 'Tela de inventário de um RPG autoral: tooltip comparativo, grade com arrastar e soltar e raridade legível sem cor.'
   },
   {
     slug: 'chronos-weave',
+    draft: true,                           // escondido: texto a reescrever com os fatos reais do projeto
     group: 'games',
-    title: 'Chronos Weave · Skill Tree & Engine Suite',
+    title: 'Chronos Weave · Árvore de talentos',
     short: 'Chronos Weave',
     color: '#D4AF37',
     cover: 'chronos-weave/assets/card.jpg',
     coverMobile: 'chronos-weave/assets/capa_mobile.png',
-    tags: ['Game UI/UX', 'Skill Tree', 'Unreal Engine UMG', 'Sony TRC / L10n'],
-    blurb: 'Árvore de habilidades em astrolábio celestial: arquitetura em Unreal UMG, docking responsivo e conformidade estrita com Sony TRC e expansão de texto.'
+    tags: ['Conceito', 'Game UI', 'Árvore de talentos'],
+    blurb: 'Conceito de árvore de talentos em forma de astrolábio, com simulador navegável no navegador.'
   },
   {
     slug: 'super-batalha',
@@ -248,7 +249,7 @@ window.PORTFOLIO_CASES_ALL = [
     color: '#C92219',                      // mesma cor do --accent da página
     cover: 'editora-terceiro-nome/assets/card.jpg',
     tags: ['Direção de arte', 'UI', 'Desenvolvimento'],
-    blurb: 'Catálogo de 178 livros tirado do Adobe Muse: direção editorial, busca sem acento e migração auditada, sem inventar dados.'
+    blurb: 'Catálogo de 178 livros tirado do Adobe Muse: direção editorial, busca que ignora acentos e nenhum dado inventado.'
   },
   {
     slug: 'invertidamente',
