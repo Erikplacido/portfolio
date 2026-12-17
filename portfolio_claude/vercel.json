@@ -5,7 +5,9 @@
   "cleanUrls": true,
   "rewrites": [
     { "source": "/planos/", "destination": "/planos/index.html" },
-    { "source": "/planos", "destination": "/planos/index.html" }
+    { "source": "/planos", "destination": "/planos/index.html" },
+    { "source": "/aprovacao/", "destination": "/aprovacao/index.html" },
+    { "source": "/aprovacao", "destination": "/aprovacao/index.html" }
   ],
   "headers": [
     {
@@ -26,9 +28,18 @@
         { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" },
         { "key": "X-Robots-Tag", "value": "noindex" }
       ]
+    },
+    {
+      "source": "/aprovacao(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" },
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive, noimageindex" }
+      ]
     }
   ],
   "redirects": [
+    { "source": "/aprova%C3%A7%C3%A3o", "destination": "/aprovacao", "permanent": false },
+    { "source": "/aprova%C3%A7%C3%A3o/", "destination": "/aprovacao", "permanent": false },
     { "source": "/segmentos/:slug/", "destination": "/segmentos/:slug", "permanent": true },
     { "source": "/sanctum-armory", "destination": "/musanga", "permanent": true },
     { "source": "/sanctum-armory/:path*", "destination": "/musanga/:path*", "permanent": true },
