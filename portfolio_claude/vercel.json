@@ -7,7 +7,11 @@
     { "source": "/planos/", "destination": "/planos/index.html" },
     { "source": "/planos", "destination": "/planos/index.html" },
     { "source": "/aprovacao/", "destination": "/aprovacao/index.html" },
-    { "source": "/aprovacao", "destination": "/aprovacao/index.html" }
+    { "source": "/aprovacao", "destination": "/aprovacao/index.html" },
+    { "source": "/orcamento/", "destination": "/orcamento/index.html" },
+    { "source": "/orcamento", "destination": "/orcamento/index.html" },
+    { "source": "/orcamento/casa-legado/", "destination": "/orcamento/index.html" },
+    { "source": "/orcamento/casa-legado", "destination": "/orcamento/index.html" }
   ],
   "headers": [
     {
@@ -35,11 +39,22 @@
         { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" },
         { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive, noimageindex" }
       ]
+    },
+    {
+      "source": "/orcamento(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" },
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive, noimageindex" }
+      ]
     }
   ],
   "redirects": [
     { "source": "/aprova%C3%A7%C3%A3o", "destination": "/aprovacao", "permanent": false },
     { "source": "/aprova%C3%A7%C3%A3o/", "destination": "/aprovacao", "permanent": false },
+    { "source": "/or%C3%A7amento", "destination": "/orcamento", "permanent": false },
+    { "source": "/or%C3%A7amento/", "destination": "/orcamento", "permanent": false },
+    { "source": "/or%C3%A7amento/casa-legado", "destination": "/orcamento/casa-legado", "permanent": false },
+    { "source": "/or%C3%A7amento/casa-legado/", "destination": "/orcamento/casa-legado", "permanent": false },
     { "source": "/segmentos/:slug/", "destination": "/segmentos/:slug", "permanent": true },
     { "source": "/sanctum-armory", "destination": "/musanga", "permanent": true },
     { "source": "/sanctum-armory/:path*", "destination": "/musanga/:path*", "permanent": true },
