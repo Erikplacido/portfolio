@@ -10,8 +10,8 @@
     { "source": "/aprovacao", "destination": "/aprovacao/index.html" },
     { "source": "/orcamento/", "destination": "/orcamento/index.html" },
     { "source": "/orcamento", "destination": "/orcamento/index.html" },
-    { "source": "/orcamento/casa-legado/", "destination": "/orcamento/index.html" },
-    { "source": "/orcamento/casa-legado", "destination": "/orcamento/index.html" }
+    { "source": "/orcamento/casa-legado/", "destination": "/orcamento/casa-legado/index.html" },
+    { "source": "/orcamento/casa-legado", "destination": "/orcamento/casa-legado/index.html" }
   ],
   "headers": [
     {
