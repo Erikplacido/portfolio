@@ -20,7 +20,7 @@ const PROPOSAL = {
   budgetNote: '50% no início e 50% na entrega.',
   timelineLabel: 'Prazo estimado',
   timelineValue: '12 dias úteis',
-  timelineNote: 'Início a combinar em fevereiro de 2027.',
+  timelineNote: 'Início a combinar.',
   items: [
     {
       num: '01',
